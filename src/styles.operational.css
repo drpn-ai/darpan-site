@@ -1,0 +1,3236 @@
+/* ============================================================
+   Darpan site — checks for the work between your systems.
+   A complete reimagining: quiet, instrument-like, evidence-first.
+   Everything is scoped under `.vl` with `vl-` class names so it
+   never collides with the notebook stylesheet (styles.css), which
+   still owns every other route.
+
+   Discipline:
+   - Weight 400 only. No bold, no italics. Hierarchy = size + tracking
+     + sans/mono contrast + color.
+   - Two-state semantics: --agree (verified) and --drift (the villain)
+     are reserved strictly for agree/drift; they never decorate.
+   - Anti-hype: warm paper + ink, hairline rules, generous whitespace.
+     No aurora, no glow, no AI-purple.
+   ============================================================ */
+
+.vl {
+  --paper: #f4f2ec;
+  --paper-2: #fbfaf7;
+  --ink: #1c1b18;
+  --ink-2: #57544c;
+  --ink-3: #8a867a;
+  --line: rgba(28, 27, 24, 0.12);
+  --line-2: rgba(28, 27, 24, 0.06);
+  --agree: #2f6b4f;
+  --agree-soft: rgba(47, 107, 79, 0.1);
+  --drift: #b0571b;
+  --drift-soft: rgba(176, 87, 27, 0.1);
+
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --wrap: 1180px;
+  --pad-x: clamp(24px, 6vw, 64px);
+  --band: clamp(76px, 10vw, 132px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vl *,
+.vl *::before,
+.vl *::after {
+  box-sizing: border-box;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.vl ::selection {
+  background: var(--agree-soft);
+  color: var(--ink);
+}
+
+.vl a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vl a:focus-visible,
+.vl button:focus-visible {
+  outline: 2px solid var(--agree);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.vl-wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+/* ---- shared band + heads ---- */
+.vl-band {
+  padding: var(--band) 0;
+  border-top: 1px solid var(--line);
+}
+.vl-band.is-plain {
+  border-top: 0;
+}
+
+.vl-kicker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.vl-kicker.is-agree {
+  color: var(--agree);
+}
+
+.vl-h2 {
+  font-family: var(--sans);
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 22ch;
+  margin: 16px 0 0;
+  text-wrap: balance;
+}
+/* A headline short enough for one line keeps it, instead of balancing onto two. */
+.vl-h2.is-line {
+  max-width: none;
+}
+.vl-h2 .mk {
+  color: var(--agree);
+}
+
+.vl-sec-head {
+  max-width: 760px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.vl-sec-head .vl-lede {
+  margin-top: 18px;
+}
+
+.vl-lede {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.vl-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(244, 242, 236, 0.86);
+  backdrop-filter: saturate(1.1) blur(9px);
+  -webkit-backdrop-filter: saturate(1.1) blur(9px);
+  border-bottom: 1px solid var(--line);
+}
+.vl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+}
+.vl-wordmark {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.vl-wordmark .dot {
+  color: var(--agree);
+}
+.vl-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.vl-nav a {
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: color 0.15s var(--ease);
+}
+.vl-nav a:hover {
+  color: var(--ink);
+}
+.vl a.vl-cta,
+.vl button.vl-cta {
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  font-size: 15px;
+  padding: 10px 19px;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.06);
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease),
+    transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.vl a.vl-cta:hover,
+.vl button.vl-cta:hover:not(:disabled) {
+  border-color: rgba(28, 27, 24, 0.36);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px -5px rgba(28, 27, 24, 0.2);
+}
+.vl a.vl-cta.is-nav {
+  font-size: 13px;
+  padding: 8px 15px;
+}
+.vl-cta .arr {
+  transition: transform 0.2s var(--ease);
+}
+.vl a.vl-cta:hover .arr,
+.vl button.vl-cta:hover:not(:disabled) .arr {
+  transform: translateX(3px);
+}
+.vl a.vl-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.vl a.vl-textlink:hover {
+  color: var(--agree);
+  border-color: var(--agree);
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.vl-hero {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+  padding: clamp(64px, 8vw, 104px) 0 clamp(76px, 10vw, 120px);
+}
+.vl-hero .vl-kicker {
+  margin-bottom: 26px;
+}
+.vl-hero h1 {
+  font-family: var(--sans);
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.vl-hero h1 .mk {
+  color: var(--agree);
+  position: relative;
+  white-space: nowrap;
+}
+.vl-hero-lede {
+  margin: 26px 0 34px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.vl-hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+/* A page's opening: the buttons sit a step below the lede. */
+.vl-sec-head .vl-lede + .vl-hero-cta {
+  margin-top: 28px;
+}
+
+/* ---- verdict pill: a break's open / closed badge ---- */
+
+.vl-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.vl-verdict.ok {
+  color: var(--agree);
+  background: var(--agree-soft);
+}
+.vl-verdict.drift {
+  color: var(--drift);
+  background: var(--drift-soft);
+}
+
+/* ============================================================
+   The gap — day 1 with Darpan vs day 8 without
+   ============================================================ */
+
+.vl-mv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.vl-mv-cell {
+  padding: clamp(26px, 3vw, 40px);
+}
+.vl-mv-cell.move {
+  color: var(--ink-2);
+  border-right: 1px solid var(--line);
+}
+.vl-mv-cell.verify {
+  background: var(--paper-2);
+}
+.vl-mv-cell .k {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.vl-mv-cell.move .k {
+  color: var(--ink-3);
+}
+.vl-mv-cell.verify .k {
+  color: var(--agree);
+}
+.vl-mv-cell h3 {
+  margin: 16px 0 10px;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.vl-mv-cell p {
+  margin: 0;
+  font-size: 15.5px;
+}
+.vl-mv-cell.move p {
+  color: var(--ink-2);
+}
+
+.vl-gap-foot {
+  margin-top: 26px;
+  font-size: 16px;
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+/* Lead line above the 'also found' cards: room before the card rules. */
+.vl-gap-foot.vl-also {
+  margin: 56px 0 24px;
+}
+
+/* ============================================================
+   Capability columns — breadth strip and security facts (3-up)
+   ============================================================ */
+.vl-caps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+}
+.vl-cap {
+  border-top: 2px solid var(--ink);
+  padding-top: 18px;
+}
+.vl-cap .k {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--agree);
+  margin-bottom: 14px;
+}
+.vl-cap h3 {
+  font-size: 19px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.vl-cap p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   How it works — four steps
+   ============================================================ */
+.vl-caps.is-four {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+@media (max-width: 900px) {
+  .vl-caps.is-four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .vl-caps.is-four {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Close
+   ============================================================ */
+.vl-close {
+  text-align: center;
+  padding: clamp(80px, 11vw, 150px) 0;
+  /* Darpan green mixed into the light paper: reads as green, stays airy. */
+  background: color-mix(in srgb, var(--agree) 14%, var(--paper-2));
+  border-top: 1px solid rgba(47, 107, 79, 0.18);
+}
+.vl-close h2 {
+  font-family: var(--sans);
+  font-size: clamp(28px, 4vw, 50px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 auto;
+  max-width: 32ch;
+  text-wrap: balance;
+}
+/* Each sentence of a two-sentence headline on its own line, when it fits. */
+.vl-line {
+  display: inline-block;
+}
+.vl-close h2 .mk {
+  color: var(--agree);
+}
+.vl-close p {
+  margin: 22px auto 36px;
+  font-size: 18px;
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+.vl a.vl-close-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--agree);
+  color: var(--paper-2);
+  border: 1px solid var(--agree);
+  font-size: 17px;
+  padding: 14px 27px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.06);
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease),
+    transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.vl a.vl-close-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -8px rgba(47, 107, 79, 0.55);
+}
+.vl-close .vl-hero-cta {
+  justify-content: center;
+  margin-top: 40px;
+}
+.vl-close-cta .arr {
+  transition: transform 0.2s var(--ease);
+}
+.vl a.vl-close-cta:hover .arr {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   Notes
+   ============================================================ */
+.vl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.vl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  background: #ffffff;
+  border-radius: 2px;
+  padding: 28px 22px 22px;
+  color: inherit;
+  /* lifted-paper shadow: a tight contact shadow + a soft ambient one */
+  box-shadow:
+    0 1px 1px rgba(28, 27, 24, 0.16),
+    0 14px 24px -10px rgba(28, 27, 24, 0.32),
+    0 3px 7px -3px rgba(28, 27, 24, 0.14);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+/* the pillar strip across the top of the note */
+.vl-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--pillar, var(--ink-3));
+}
+/* curled bottom-right corner — the sticky-note peel */
+.vl-card::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(
+    135deg,
+    rgba(28, 27, 24, 0) 50%,
+    rgba(28, 27, 24, 0.09) 53%,
+    rgba(28, 27, 24, 0.2) 100%
+  );
+  pointer-events: none;
+}
+/* tossed scatter so the row reads as notes pinned to a wall, not a grid */
+.vl-cards .vl-card:nth-child(1) {
+  transform: rotate(-2.4deg) translateY(9px);
+}
+.vl-cards .vl-card:nth-child(2) {
+  transform: rotate(1.7deg) translateY(-6px);
+}
+.vl-cards .vl-card:nth-child(3) {
+  transform: rotate(-1deg) translateY(13px);
+}
+.vl-cards .vl-card:hover {
+  transform: rotate(0deg) translateY(-5px) scale(1.02);
+  box-shadow:
+    0 2px 2px rgba(28, 27, 24, 0.18),
+    0 26px 40px -14px rgba(28, 27, 24, 0.42),
+    0 8px 14px -4px rgba(28, 27, 24, 0.16);
+  z-index: 2;
+}
+.vl-card .tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--pillar, var(--ink-3));
+  margin-bottom: 16px;
+}
+.vl-card h3 {
+  font-size: 17px;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.vl-card .date {
+  margin-top: auto;
+  padding-top: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+.vl-notes-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 30px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.vl-notes-more:hover {
+  color: var(--agree);
+  border-color: var(--agree);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.vl-footer {
+  border-top: 1px solid var(--line);
+  padding: 48px 0 60px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.vl-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.vl-footer-inner span {
+  max-width: 66ch;
+}
+.vl-footer a {
+  color: inherit;
+  transition: color 0.15s var(--ease);
+}
+.vl-footer a:hover {
+  color: var(--ink);
+}
+
+/* Hero load-in: one rise on first paint, staggered by --i. CSS-only, so it
+   runs without JS. */
+.vl-rise {
+  animation: vl-rise 0.8s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 60ms);
+}
+@keyframes vl-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-reveal — a 3D rise: blocks tip back in depth, then settle flat. The
+   hiding rule is scoped to `.vl-animate`, added by JS only, so content renders
+   fully visible without JS and for reduced-motion users. */
+.vl-animate [data-reveal] {
+  opacity: 0;
+  transform: perspective(1400px) rotateX(8deg) translateY(28px) translateZ(-50px);
+  transform-origin: 50% 100%;
+  transition: opacity 0.7s var(--ease), transform 0.85s var(--ease);
+}
+.vl-animate [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+/* stagger siblings within a revealed group */
+.vl-animate [data-reveal].is-in:nth-child(2) { transition-delay: 0.08s; }
+.vl-animate [data-reveal].is-in:nth-child(3) { transition-delay: 0.16s; }
+.vl-animate [data-reveal].is-in:nth-child(4) { transition-delay: 0.24s; }
+.vl-animate [data-reveal].is-in:nth-child(5) { transition-delay: 0.32s; }
+.vl-animate [data-reveal].is-in:nth-child(6) { transition-delay: 0.4s; }
+
+/* Hand-drawn underline that draws itself on the brand phrase "lining up".
+   Reuses the stroke-dashoffset doodle technique. `pathLength` normalises the
+   dash maths to 100 regardless of the squiggle's real geometry. Default
+   (no JS / reduced motion) is fully drawn and static; the draw-in only runs
+   under `.vl-animate`. */
+.vl-underline {
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  /* Close under the word, clear of the next line of a tight headline. */
+  bottom: -0.12em;
+  height: 0.5em;
+  overflow: visible;
+  pointer-events: none;
+}
+.vl-underline-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 0.72;
+}
+@keyframes vl-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+/* hero headline: draw in just after the heading rises */
+.vl-animate .vl-hero h1 .mk .vl-underline-path {
+  stroke-dashoffset: 100;
+  animation: vl-draw 900ms var(--ease) 760ms forwards;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .vl-nav {
+    display: none;
+  }
+  /* the nav bar hides here, so the menu button takes over */
+  .vl .mobile-menu-trigger {
+    display: inline-flex;
+  }
+
+  .vl-hero {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding: 44px 0 72px;
+  }
+
+  .vl-caps {
+    grid-template-columns: 1fr;
+  }
+  .vl-mv {
+    grid-template-columns: 1fr;
+  }
+  .vl-mv-cell.move {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .vl-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-rise {
+    animation: none;
+  }
+  .vl-rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vl-animate [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vl-underline-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ============================================================
+   Long-form prose (articles, security, legal) + secondary-page bits.
+   Overrides the legacy .writing-* classes inside .vl so the same
+   content renders in the operational system.
+   ============================================================ */
+.vl-prose {
+  max-width: 768px;
+  padding-top: clamp(8px, 2vw, 20px);
+}
+.vl-prose.vl-prose-narrow {
+  max-width: 640px;
+}
+.vl-prose > .vl-kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.vl-prose h1 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  max-width: 24ch;
+}
+.vl-prose .writing-lead {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0 0 30px;
+}
+.vl-prose .writing-h2 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 48px 0 14px;
+}
+.vl-prose .writing-h3 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 30px 0 10px;
+}
+.vl-prose p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin: 0 0 18px;
+  background: none;
+}
+.vl-prose strong {
+  color: var(--ink);
+}
+.vl-prose em {
+  color: var(--ink);
+  font-style: normal;
+}
+.vl-prose a {
+  color: var(--agree);
+  border-bottom: 1px solid rgba(47, 107, 79, 0.4);
+  transition: border-color 0.15s var(--ease);
+}
+.vl-prose a:hover {
+  border-color: var(--agree);
+}
+.vl-prose .writing-ul,
+.vl-prose .writing-ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.vl-prose .writing-ul {
+  list-style: disc;
+}
+.vl-prose .writing-ol {
+  list-style: decimal;
+}
+.vl-prose .writing-ul li,
+.vl-prose .writing-ol li {
+  margin-bottom: 8px;
+}
+.vl-prose .writing-table-wrap {
+  margin: 14px 0 28px;
+  overflow-x: auto;
+}
+.vl-prose .writing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.vl-prose .writing-table th,
+.vl-prose .writing-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.vl-prose .writing-table th {
+  color: var(--ink);
+  background: rgba(28, 27, 24, 0.03);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.vl-prose .writing-table strong {
+  color: var(--ink);
+}
+.vl-prose .writing-table em {
+  color: var(--ink-3);
+}
+.vl-prose .writing-callout {
+  margin: 16px 0 28px;
+  padding: 18px 20px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink-3);
+  border-radius: 0 8px 8px 0;
+}
+.vl-prose .writing-callout p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+.vl-prose .writing-callout-label {
+  display: block;
+  margin-bottom: 6px;
+}
+.vl-prose .writing-callout-tip {
+  border-left-color: var(--agree);
+}
+.vl-prose .writing-callout-warning {
+  border-left-color: var(--drift);
+}
+.vl-prose .label-smallcaps {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.vl-prose .writing-code-block {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.vl-prose .writing-code-block code {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre;
+}
+.vl-prose .writing-code-inline {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  background: rgba(28, 27, 24, 0.06);
+  border-radius: 3px;
+  color: var(--ink);
+}
+.vl-prose .writing-quote {
+  margin: 16px 0 28px;
+  padding-left: 18px;
+  border-left: 3px solid var(--agree);
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.vl-prose .writing-faq {
+  margin-top: 8px;
+}
+.vl-prose .writing-faq-item {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.vl-prose .writing-faq-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.vl-prose .writing-faq-item .writing-h3 {
+  margin-top: 0;
+}
+.vl-prose .writing-post-footer {
+  margin-top: 44px;
+}
+.vl-prose .writing-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+}
+.vl-prose .writing-all:hover {
+  color: var(--agree);
+  border-color: var(--agree);
+}
+
+/* writing index — a wall of sticky notes */
+
+/* ============================================================
+   Break list — a morning's breaks, as the product shows them.
+   Shared by the homepage hero, works-with pages and the tour.
+   ============================================================ */
+.vl-breaks {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.5) inset,
+    0 40px 70px -42px rgba(28, 27, 24, 0.55);
+  overflow: hidden;
+  font-family: var(--mono);
+}
+.vl-breaks-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.vl-breaks-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 15px 20px;
+  border-top: 1px solid var(--line-2);
+}
+.vl-breaks-head + .vl-breaks-row {
+  border-top: 0;
+}
+.vl-breaks-text {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+.vl-breaks-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+@media (max-width: 560px) {
+  .vl-breaks-head,
+  .vl-breaks-row {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .vl-breaks-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* Hero proof line under the CTAs: quiet, one line on desktop. */
+.vl-hero-proof {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+/* /talk form: labelled fields on paper, one CTA button. */
+.vl-form {
+  display: grid;
+  gap: 18px;
+  max-width: 520px;
+  margin-top: 32px;
+}
+.vl-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.vl-form input,
+.vl-form textarea {
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming into the field */
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.vl-form input:focus-visible,
+.vl-form textarea:focus-visible {
+  outline: 2px solid var(--agree);
+  outline-offset: 1px;
+}
+.vl-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.vl-form-error {
+  color: var(--drift);
+  font-size: 15px;
+  margin: 0;
+}
+.vl-form-error a {
+  text-decoration: underline;
+}
+.vl-form .vl-form-note {
+  color: var(--ink-2);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Secondary-page CTA row and plain lists inside long-form prose. */
+.vl-prose ul {
+  margin: 0 0 22px;
+  padding-left: 20px;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.vl-prose li + li {
+  margin-top: 6px;
+}
+
+/* ============================================================
+   Works with — hub cards and pair pages.
+   ============================================================ */
+.vl-pair-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.vl-pair-sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 14px;
+}
+.vl-pair-reads {
+  margin: 0 0 34px;
+}
+.vl-pair-reads div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-2);
+}
+.vl-pair-reads dt {
+  color: var(--ink);
+}
+.vl-pair-reads dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+}
+.vl-statements {
+  list-style: none;
+  margin: 0 0 34px;
+  padding: 0;
+}
+.vl-statements li {
+  padding: 12px 0 12px 22px;
+  border-top: 1px solid var(--line-2);
+  position: relative;
+  line-height: 1.5;
+}
+.vl-statements li::before {
+  content: '“';
+  position: absolute;
+  left: 0;
+  color: var(--agree);
+  font-family: var(--mono);
+}
+@media (max-width: 900px) {
+  .vl-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vl-pair-grid {
+    gap: 28px;
+  }
+}
+
+/* ============================================================
+   Demo video — the tour.
+   ============================================================ */
+.vl-demo {
+  margin: 0;
+}
+.vl-demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 5px 14px -5px rgba(28, 27, 24, 0.2);
+}
+.vl-demo-fine {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   Footer links.
+   ============================================================ */
+.vl-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ============================================================
+   Story bands with a visual: Why we built it (visual right) and
+   From production (visual left), so the two never mirror.
+   ============================================================ */
+.vl-split {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+.vl-split .vl-sec-head {
+  max-width: none;
+  margin-bottom: 0;
+}
+/* A page's opening: the words start at the top of their column, so every
+   heading sits the same distance under the header whatever the picture's
+   height beside it. */
+.vl-band.is-plain > .vl-split {
+  align-items: start;
+}
+/* Every split opening (Agent, Integrations, Security, About) is the same
+   height, the tallest one (Security). Pictures centre against the words. */
+@media (min-width: 901px) {
+  .vl-band.is-plain > .vl-split {
+    min-height: 488px;
+  }
+  .vl-band.is-plain > .vl-split > .vl-split-visual {
+    align-self: center;
+  }
+}
+/* Hero facts: three short facts under an opening's buttons. */
+.vl-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 40px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.vl-hero-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vl-hero-facts .k {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--agree);
+}
+.vl-hero-facts .p {
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.vl-split.is-flip {
+  grid-template-columns: 0.96fr 1.04fr;
+}
+.vl-split.is-flip .vl-split-visual {
+  order: -1;
+}
+@media (max-width: 900px) {
+  .vl-split,
+  .vl-split.is-flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vl-split.is-flip .vl-split-visual {
+    order: 0;
+  }
+}
+.vl-split + .vl-gap-foot {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+/* Story collages (Collage.tsx): one 560 x 480 design scaled by the visual's
+   width. --u is one design pixel; items place themselves with --x, --y, --w
+   and tilt with --r. "Before" crossfades to "after" when the story turns. */
+.vl-split-visual {
+  container-type: inline-size;
+}
+.vl-col {
+  --u: calc(100cqw / 560);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 480;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.vl-col-layer {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+.vl-col-layer.is-after {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 14));
+}
+.vl-col.is-settled .vl-col-layer.is-before {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.vl-col.is-settled .vl-col-layer.is-after {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-col-layer {
+    transition: none;
+  }
+}
+.vl-col-item {
+  position: absolute;
+  left: calc(var(--u) * var(--x));
+  top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  transform: rotate(var(--r));
+  box-sizing: border-box;
+}
+.vl-col-text {
+  display: block;
+  font-size: calc(var(--u) * 15);
+  line-height: 1.35;
+}
+.vl-col-meta,
+.vl-col-who {
+  display: block;
+  font-size: calc(var(--u) * 12.5);
+  color: var(--ink-2);
+}
+.vl-col-meta {
+  margin-top: calc(var(--u) * 3);
+}
+.vl-col-ring {
+  height: calc(var(--u) * 120);
+  overflow: visible;
+}
+.vl-col-ring circle {
+  fill: none;
+  stroke: rgba(138, 90, 43, 0.16);
+  stroke-width: 7;
+}
+.vl-col-ring circle + circle {
+  stroke-opacity: 0.5;
+  stroke-width: 3;
+}
+.vl-col-sheet,
+.vl-col-msg,
+.vl-col-panel,
+.vl-col-list {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 30) calc(var(--u) * -16) rgba(28, 27, 24, 0.5);
+}
+.vl-col-sheet {
+  border-radius: calc(var(--u) * 6);
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 11);
+}
+.vl-col-sheet-title {
+  background: #e2ddd2;
+  padding: calc(var(--u) * 7) calc(var(--u) * 10);
+  color: var(--ink-2);
+}
+.vl-col-sheet-grid {
+  display: grid;
+  grid-template-columns: 72fr 82fr 150fr;
+}
+.vl-col-sheet-grid > span {
+  padding: calc(var(--u) * 5) calc(var(--u) * 10);
+}
+.vl-col-sheet-grid.is-head {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+.vl-col-sheet-grid .is-missing {
+  background: rgba(176, 87, 27, 0.14);
+  color: #9a4a14;
+}
+.vl-col-msg {
+  display: flex;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 12) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 10);
+}
+.vl-col-msg .vl-col-text {
+  margin-top: calc(var(--u) * 3);
+}
+.vl-col-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 28);
+  height: calc(var(--u) * 28);
+  border-radius: 50%;
+  background: var(--agree-soft);
+  color: var(--agree);
+  font-size: calc(var(--u) * 12);
+}
+.vl-col-chip {
+  padding: calc(var(--u) * 8) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 6);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 14);
+  white-space: nowrap;
+}
+.vl-col-chip.is-night {
+  background: var(--paper-2);
+  border: 1px solid rgba(176, 87, 27, 0.35);
+  color: #9a4a14;
+  box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 30) calc(var(--u) * -16) rgba(28, 27, 24, 0.45);
+}
+.vl-col-chip.is-day {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--agree);
+}
+.vl-col-note {
+  min-height: calc(var(--u) * 128);
+  padding: calc(var(--u) * 18) calc(var(--u) * 16);
+  background: #f1e3a8;
+  color: #2b2a26;
+  font-family: 'Patrick Hand', var(--sans);
+  font-size: calc(var(--u) * 28);
+  line-height: 1.1;
+  box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 28) calc(var(--u) * -18) rgba(28, 27, 24, 0.55);
+}
+.vl-col-note.is-calm {
+  min-height: calc(var(--u) * 110);
+  background: #dfead9;
+  color: var(--agree);
+  font-size: calc(var(--u) * 26);
+}
+.vl-col-light,
+.vl-col-threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vl-col-light polygon {
+  fill: var(--paper-2);
+  opacity: 0.6;
+}
+.vl-col-threads path {
+  fill: none;
+  stroke: var(--agree);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.vl-col-list {
+  border-radius: calc(var(--u) * 12);
+  overflow: hidden;
+  font-family: var(--mono);
+  box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 60) calc(var(--u) * -36) rgba(28, 27, 24, 0.5);
+}
+.vl-col-list-head {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(var(--u) * 12) calc(var(--u) * 16);
+  border-bottom: 1px solid var(--line);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.vl-col-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 12) calc(var(--u) * 16);
+}
+.vl-col-list-row + .vl-col-list-row {
+  border-top: 1px solid var(--line-2);
+}
+.vl-col-list .vl-col-text {
+  font-size: calc(var(--u) * 14);
+}
+.vl-col-badge {
+  flex: none;
+  padding: calc(var(--u) * 3) calc(var(--u) * 9);
+  border-radius: 999px;
+  font-size: calc(var(--u) * 12.5);
+}
+.vl-col-badge.is-open {
+  background: var(--drift-soft);
+  color: #9a4a14;
+}
+.vl-col-badge.is-closed {
+  background: var(--agree-soft);
+  color: var(--agree);
+}
+.vl-col-box {
+  height: calc(var(--u) * 190);
+  background: #c9a77c;
+  border-radius: calc(var(--u) * 4);
+  box-shadow: 0 calc(var(--u) * 20) calc(var(--u) * 40) calc(var(--u) * -24) rgba(28, 27, 24, 0.6);
+}
+.vl-col-panel {
+  border-radius: calc(var(--u) * 10);
+  overflow: hidden;
+}
+.vl-col-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--u) * 12) calc(var(--u) * 16);
+  border-bottom: 1px solid var(--line);
+  font-size: calc(var(--u) * 12);
+  color: var(--ink-2);
+}
+.vl-col-dots {
+  width: calc(var(--u) * 7);
+  height: calc(var(--u) * 7);
+  margin-right: calc(var(--u) * 24);
+  border-radius: 50%;
+  background: #d8d1c2;
+  box-shadow:
+    calc(var(--u) * 12) 0 #d8d1c2,
+    calc(var(--u) * 24) 0 #d8d1c2;
+}
+.vl-col-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  padding: calc(var(--u) * 16);
+}
+.vl-col-panel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+}
+.vl-col-panel-row.is-start {
+  justify-content: flex-start;
+}
+.vl-col-title {
+  font-size: calc(var(--u) * 17);
+}
+.vl-col-pill {
+  padding: calc(var(--u) * 3) calc(var(--u) * 10);
+  border-radius: 999px;
+  background: #e2ddd2;
+  color: #2b2a26;
+  font-size: calc(var(--u) * 12);
+}
+.vl-col-thumb {
+  flex: none;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: calc(var(--u) * 8);
+  background: #e9e4d8;
+}
+.vl-col-panel-foot {
+  padding-top: calc(var(--u) * 10);
+  border-top: 1px dashed rgba(28, 27, 24, 0.18);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 11);
+  color: var(--ink-2);
+}
+.vl-col-panel.is-mini,
+.vl-col-slip.is-mini {
+  opacity: 0.8;
+  box-shadow: none;
+}
+.vl-col-panel.is-mini .vl-col-panel-body {
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 14);
+}
+.vl-col-slip {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 16) calc(var(--u) * 18);
+  background: #fffdf8;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 36) calc(var(--u) * -20) rgba(28, 27, 24, 0.55);
+  font-family: var(--mono);
+}
+.vl-col-slip.is-mini {
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 14);
+}
+.vl-col-slip-kicker {
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+.vl-col-barcode {
+  width: calc(var(--u) * 200);
+  height: calc(var(--u) * 40);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 calc(var(--u) * 2),
+    transparent calc(var(--u) * 2) calc(var(--u) * 4),
+    var(--ink) calc(var(--u) * 4) calc(var(--u) * 5),
+    transparent calc(var(--u) * 5) calc(var(--u) * 8),
+    var(--ink) calc(var(--u) * 8) calc(var(--u) * 11),
+    transparent calc(var(--u) * 11) calc(var(--u) * 13)
+  );
+}
+.vl-col-stamp {
+  position: absolute;
+  right: calc(var(--u) * 12);
+  top: calc(var(--u) * 92);
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  border: calc(var(--u) * 2.5) solid var(--drift);
+  color: var(--drift);
+  font-size: calc(var(--u) * 18);
+  letter-spacing: 0.14em;
+  transform: rotate(-12deg);
+  opacity: 0.9;
+}
+.vl-col-stamp.is-inline {
+  position: static;
+  padding: calc(var(--u) * 2) calc(var(--u) * 8);
+  border-width: calc(var(--u) * 1.5);
+  font-size: calc(var(--u) * 11);
+  letter-spacing: 0.1em;
+  transform: none;
+}
+
+/* ============================================================
+   Works with: section heads, the stack by kind, the AI block.
+   ============================================================ */
+.vl-ww-h {
+  margin: clamp(56px, 7vw, 88px) 0 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.vl-sec-head + .vl-ww-h {
+  margin-top: 0;
+}
+.vl-ww-h.is-first {
+  margin-top: 0;
+}
+.vl-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.vl-stack-group {
+  padding: 22px 24px 24px;
+  border-top: 2px solid var(--ink);
+}
+.vl-stack-group h3 {
+  margin: 0 0 14px;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 400;
+}
+.vl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-chips li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 14px;
+  color: var(--ink);
+}
+/* Chips that pick something (the assistant beside the terminal). */
+.vl-chips.is-pick li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.vl-chips.is-pick button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+.vl-chips.is-pick button:hover {
+  border-color: rgba(28, 27, 24, 0.28);
+}
+.vl-chips.is-pick button[aria-pressed='true'] {
+  border-color: var(--agree);
+  background: var(--agree-soft);
+  color: var(--agree);
+}
+.vl-ww-foot {
+  margin: 22px 0 0;
+  color: var(--ink-2);
+}
+.vl-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  margin-top: clamp(56px, 7vw, 88px);
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+.vl-ai-lede {
+  margin: 0 0 20px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.vl-term {
+  position: relative;
+  padding: 44px 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.vl-term code {
+  white-space: pre;
+  font-family: inherit;
+}
+.vl-term-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* A long command (Cursor's) wraps rather than scrolling its Copy away. */
+.vl-term-cmd {
+  min-width: 0;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vl-term-line.is-q {
+  margin-top: 1.7em;
+}
+.vl-term-copy {
+  flex: none;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+.vl-term-copy:hover {
+  color: var(--ink);
+}
+.vl-term .is-dim {
+  color: #8a867a;
+}
+.vl-term .is-ask {
+  color: var(--agree);
+}
+.vl-term-dots {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d8d1c2;
+  box-shadow:
+    15px 0 #d8d1c2,
+    30px 0 #d8d1c2;
+}
+@media (max-width: 900px) {
+  .vl-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vl-ai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .vl-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vl-term {
+    font-size: 12.5px;
+  }
+}
+/* The tour bar, attached under the video: two acts of segments, one per
+   stop and sized to its length. The playing segment fills green; any segment
+   jumps the video there. Below it, the stop on screen with previous / next. */
+.vl-tour-rail {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+.vl-tour-act {
+  min-width: 0;
+}
+.vl-tour-act-k {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vl-tour-segs {
+  display: flex;
+  gap: 4px;
+}
+.vl-tour-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 18px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vl-tour-seg .bar {
+  position: relative;
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+  transition: background 0.2s var(--ease);
+}
+.vl-tour-seg .fill {
+  position: absolute;
+  inset: 0;
+  background: var(--agree);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+.vl-tour-seg .n {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.vl-tour-seg:hover .bar {
+  background: rgba(47, 107, 79, 0.3);
+}
+.vl-tour-seg.is-active .n {
+  color: var(--agree);
+}
+.vl-tour-seg:focus-visible {
+  outline: 2px solid var(--agree);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.vl-tour-now {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-top: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.vl-tour-now p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.vl-tour-now-k {
+  margin-right: 12px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--agree);
+}
+.vl-tour-step {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vl-tour-step.is-next {
+  border-color: var(--agree);
+  background: var(--agree);
+  color: var(--paper-2);
+}
+.vl-tour-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.vl-tour .vl-demo-fine {
+  margin-top: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-tour-seg .fill {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .vl-tour-seg .n,
+  .vl-tour-act-k .name {
+    display: none;
+  }
+  .vl-tour-now {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vl-tour-now p {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+/* The tour is the video: full page width, under a short heading. */
+.vl-tour-head {
+  max-width: none;
+}
+.vl-tour-head .vl-lede {
+  max-width: none;
+}
+
+/* ============================================================
+   Security page: three split bands of paired promises, then the reads list.
+   ============================================================ */
+.vl-sec-points {
+  display: grid;
+  gap: clamp(24px, 3vw, 32px);
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
+.vl-sec-points h3 {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.vl-sec-points p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.vl-sec-foot {
+  margin: clamp(28px, 3.5vw, 40px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  max-width: 46ch;
+  color: var(--ink-2);
+}
+.vl-sv-trace.is-faint {
+  opacity: 0.55;
+}
+.vl-sv-trace-gap.is-calm {
+  color: var(--agree);
+}
+.vl-reads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(40px, 6vw, 88px);
+  margin: 0;
+}
+.vl-reads > div {
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.vl-reads dt {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+.vl-reads dd {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .vl-reads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   Agent page: the brain as a calm stack of four layers.
+   ============================================================ */
+.vl-brain-layers {
+  margin-top: 0;
+}
+.vl-brain-num {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(44px, 5vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--agree);
+}
+
+/* Agent page bands: the hero gives the network room; the closing band of
+   the "where" section is centred. */
+.vl-agent-hero {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.vl-ai-link {
+  display: inline-block;
+  margin-top: 22px;
+}
+
+/* The brain network (BrainNet.tsx). */
+.vl-net svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vl-net-titles text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--ink-2);
+}
+.vl-net-edges path {
+  fill: none;
+  stroke: rgba(28, 27, 24, 0.16);
+  stroke-width: 1.2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+.vl-animate .vl-net .vl-net-edges path {
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.6s var(--ease);
+}
+.vl-animate .vl-net.is-in .vl-net-edges path {
+  stroke-dashoffset: 0;
+}
+.vl-net-node {
+  stroke-width: 1.5;
+}
+.vl-net-node.is-in {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.vl-net-node.is-fact,
+.vl-net-node.is-cause {
+  fill: var(--paper-2);
+  stroke: var(--ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vl-net-breathe 3.2s ease-in-out infinite;
+}
+.vl-net-node.is-break {
+  fill: var(--drift);
+  stroke: var(--drift);
+}
+.vl-net-ring {
+  fill: none;
+  stroke: var(--drift);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vl-net-ring 2.4s ease-out infinite;
+}
+.vl-net-node.is-check {
+  fill: var(--agree);
+  stroke: var(--agree);
+}
+.vl-net-tick {
+  fill: none;
+  stroke: var(--paper-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vl-net-label {
+  font-family: var(--sans);
+  font-size: 13px;
+  fill: var(--ink);
+}
+.vl-net-label.is-left {
+  text-anchor: end;
+}
+.vl-net-pulse.is-ok {
+  fill: var(--agree);
+}
+.vl-net-pulse.is-break {
+  fill: var(--drift);
+}
+@keyframes vl-net-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+@keyframes vl-net-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-net-pulses {
+    display: none;
+  }
+  .vl-net-node.is-fact,
+  .vl-net-node.is-cause,
+  .vl-net-ring {
+    animation: none;
+  }
+}
+
+/* Agent scenes (AgentScenes.tsx): steps play in order when revealed. */
+.vl-scene {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-2);
+  box-shadow: 0 40px 70px -48px rgba(28, 27, 24, 0.55);
+}
+.vl-scene-step + .vl-scene-step {
+  margin-top: 12px;
+}
+.vl-animate .vl-scene .vl-scene-step {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.vl-animate .vl-scene.is-in .vl-scene-step {
+  animation: vl-scene-step 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 0.9s + 0.4s);
+}
+@keyframes vl-scene-step {
+  to { opacity: 1; transform: none; }
+}
+.vl-chat-you,
+.vl-chat-agent {
+  max-width: 82%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.vl-chat-you {
+  margin-left: auto;
+  background: var(--agree-soft);
+  color: var(--ink);
+  border-bottom-right-radius: 4px;
+}
+.vl-chat-agent {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+.vl-teach-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vl-teach-chips span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--agree-soft);
+  color: var(--agree);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.vl-animate .vl-teach .vl-teach-chips span {
+  opacity: 0;
+  transform: scale(0.8);
+}
+.vl-animate .vl-teach.is-in .vl-teach-chips span {
+  animation: vl-scene-step 0.45s var(--ease) forwards;
+  animation-delay: calc(4.6s + var(--j) * 0.12s);
+}
+.vl-calls-row + .vl-calls-row {
+  margin-top: 26px;
+}
+.vl-calls-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.vl-calls-track {
+  display: block;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--line-2);
+  overflow: hidden;
+}
+.vl-calls-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.vl-calls-bar.is-before {
+  width: 100%;
+  background: var(--drift);
+}
+.vl-calls-bar.is-after {
+  width: 2%;
+  background: var(--agree);
+}
+.vl-animate .vl-calls .vl-calls-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease);
+}
+.vl-animate .vl-calls.is-in .vl-calls-bar {
+  transform: none;
+}
+.vl-animate .vl-calls.is-in .vl-calls-bar.is-after {
+  transition-delay: 0.6s;
+}
+.vl-calls-value {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #9a4a14;
+}
+.vl-calls-value.is-good {
+  color: var(--agree);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-animate .vl-scene .vl-scene-step,
+  .vl-animate .vl-teach .vl-teach-chips span {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+@media (max-width: 900px) {
+  .vl-agent-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A two-sided thread (TeachScene): the agent on the left, your team on the
+   right, each with an avatar and a time. */
+.vl-finding + .vl-scene-step {
+  margin-top: 16px;
+}
+.vl-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.vl-msg.is-you {
+  flex-direction: row-reverse;
+}
+.vl-msg-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--agree);
+  color: var(--paper-2);
+  font-size: 12px;
+}
+.vl-msg.is-you .vl-msg-avatar {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.vl-msg .vl-chat-you,
+.vl-msg .vl-chat-agent {
+  display: block;
+  margin-left: 0;
+}
+.vl-msg.is-you .vl-chat-you {
+  border-bottom-right-radius: 4px;
+}
+.vl-msg-meta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.vl-chat-you .vl-msg-meta {
+  color: var(--ink-2);
+}
+.vl-msg .vl-teach-chips {
+  margin-top: 10px;
+}
+
+/* A finding, drawn the way the app shows one: status, order, headline and
+   each system's record side by side. */
+.vl-finding {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: var(--mono);
+}
+.vl-finding-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.vl-finding-status {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.vl-finding-since {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--drift-soft);
+  color: #9a4a14;
+}
+.vl-finding-title {
+  margin: 10px 0 12px;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.vl-finding-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.vl-finding-sides > span {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--line-2);
+}
+.vl-finding-k {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.vl-finding .is-missing {
+  color: #9a4a14;
+}
+
+/* Assistant bubbles (AssistantBubbles.tsx): Darpan in the middle, the
+   assistants drifting gently around it. */
+.vl-bubbles {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+.vl-bubbles-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vl-comet-head {
+  fill: var(--agree);
+}
+.vl-comet-halo {
+  fill: var(--agree);
+  fill-opacity: 0.16;
+}
+.vl-comet-tail {
+  fill: var(--agree);
+}
+.vl-comet.is-faint {
+  opacity: 0.6;
+}
+.vl-bubble {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  animation: vl-bubble-float var(--t, 5s) ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.vl-bubble img {
+  display: block;
+  filter: drop-shadow(0 10px 12px rgba(28, 27, 24, 0.18));
+}
+.vl-bubble.is-darpan {
+  animation: none;
+}
+.vl-bubble.is-darpan img {
+  border-radius: 16px;
+  box-shadow: 0 0 0 14px var(--agree-soft), 0 0 0 28px rgba(47, 107, 79, 0.05);
+  filter: none;
+}
+@keyframes vl-bubble-float {
+  from { transform: translate(-50%, -50%) rotate(-4deg); }
+  to { transform: translate(-50%, calc(-50% - 14px)) rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-bubble {
+    animation: none;
+  }
+  .vl-comet {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .vl-bubble img {
+    width: 34px;
+    height: 34px;
+  }
+  .vl-bubble.is-darpan img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* Tell it (AgentChat): a sentence, the phrases that become checks (numbered
+   highlights that sweep in), the checks with matching numbers, one rule
+   nobody said, and the approval. */
+.vl-tell .vl-scene-step + .vl-scene-step {
+  margin-top: 10px;
+}
+.vl-tell-k {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.vl-tell-k.is-agent {
+  margin: 18px 0 0;
+  color: var(--agree);
+}
+.vl-tell-quote {
+  display: block;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.vl-tell-quote mark {
+  position: relative;
+  padding: 1px 2px;
+  border-radius: 4px;
+  color: inherit;
+  background: linear-gradient(var(--agree-soft), var(--agree-soft)) no-repeat
+    left / 100% 100%;
+}
+.vl-tell-quote mark::after {
+  content: attr(data-n);
+  position: relative;
+  top: -0.55em;
+  margin-left: 3px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--agree);
+}
+.vl-animate .vl-tell .vl-tell-quote mark {
+  background-size: 0% 100%;
+}
+.vl-animate .vl-tell.is-in .vl-tell-quote mark {
+  animation: vl-mark 0.7s var(--ease) forwards;
+  animation-delay: 1.1s;
+}
+.vl-animate .vl-tell.is-in .vl-tell-quote mark + mark,
+.vl-animate .vl-tell.is-in .vl-tell-quote mark[data-n="2"] {
+  animation-delay: 1.5s;
+}
+@keyframes vl-mark {
+  to { background-size: 100% 100%; }
+}
+.vl-tell-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(47, 107, 79, 0.28);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.vl-tell-check.is-new {
+  border-style: dashed;
+}
+.vl-tell-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--agree);
+  color: var(--paper-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.vl-tell-check.is-new .vl-tell-n {
+  background: var(--paper-2);
+  border: 1px solid var(--agree);
+  color: var(--agree);
+}
+.vl-tell-text {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.vl-tell-meta {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.vl-tell-check.is-new .vl-tell-meta {
+  color: var(--agree);
+}
+.vl-tell-approve {
+  display: flex;
+  justify-content: flex-end;
+}
+.vl-tell-approve span {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--agree);
+  color: var(--paper-2);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-animate .vl-tell .vl-tell-quote mark {
+    background-size: 100% 100%;
+    animation: none;
+  }
+}
+
+/* Not just commerce: each industry's check as a sentence card. */
+.vl-sentences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-sentences li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(47, 107, 79, 0.25);
+  border-radius: 14px;
+  background: var(--paper-2);
+}
+.vl-sentences-tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--agree-soft);
+  color: var(--agree);
+  font-size: 12px;
+}
+.vl-sentences-k {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--agree);
+}
+.vl-sentences-s {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Security: three paper cards, each with a line icon. */
+.vl-promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.vl-promise {
+  padding: 26px 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-2);
+}
+.vl-promise-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--agree-soft);
+}
+.vl-promise-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--agree);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vl-promise h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.vl-promise p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* Questions: question on the left, answer on the right, one row each. */
+.vl-faq {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.vl-faq > div {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(16px, 4vw, 56px);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vl-faq dt {
+  font-size: 19px;
+  color: var(--ink);
+}
+.vl-faq dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .vl-promises {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vl-faq > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+@media (max-width: 560px) {
+  .vl-sentences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About page. */
+.vl-why-more {
+  display: inline-block;
+  margin-top: 22px;
+}
+.vl-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 12px 20px;
+  border: 1px solid rgba(47, 107, 79, 0.45);
+  border-radius: 999px;
+  background: var(--agree-soft);
+  color: var(--agree);
+  text-decoration: none;
+  font-size: 15.5px;
+  transition: background 0.2s var(--ease);
+}
+.vl-linkedin:hover {
+  background: rgba(47, 107, 79, 0.16);
+}
+.vl-close .vl-linkedin {
+  margin-top: 0;
+}
+/* About opening: the portrait is exactly as tall as the words beside it.
+   The picture column stretches to the text's height and the portrait fills
+   it (positioned, so it never makes the row taller). */
+.vl-band.is-plain > .vl-split.vl-about-hero > .vl-split-visual {
+  position: relative;
+  align-self: stretch;
+}
+.vl-about-hero .vl-founder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  margin: 0;
+}
+.vl-about-hero .vl-founder-photo {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+/* Name and role under the portrait. */
+.vl-founder figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  text-align: center;
+}
+.vl-founder-name {
+  font-size: 19px;
+  color: var(--ink);
+}
+.vl-founder-role {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--agree);
+}
+@media (max-width: 900px) {
+  .vl-about-hero .vl-split-visual {
+    position: static;
+  }
+  .vl-about-hero .vl-founder {
+    position: static;
+    max-width: 320px;
+  }
+  .vl-about-hero .vl-founder-photo {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+  }
+}
+/* Founder portrait: her pencil drawing standing on the page, image only.
+   Grey and the paper colour are built into the file (no blending, so no
+   white flash while it fades in); edges fade out with a mask. */
+.vl-founder {
+  margin: 0 0 0 auto;
+  max-width: 360px;
+  text-align: center;
+}
+.vl-founder-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 50% 42%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 64% at 50% 42%, #000 58%, transparent 100%);
+}
+@media (max-width: 900px) {
+  .vl-founder {
+    margin-left: 0;
+  }
+}
+
+/* About: the story as a timeline of five beats down a thin line; the
+   picture stays in view beside it and settles at the turn. */
+.vl-story {
+  align-items: start;
+}
+/* The picture's column runs the full height of the timeline; the picture
+   itself sticks with its centre on the screen's centre line, beside the beat
+   that is there. Its height is 480/560 of the column width, so half of it is
+   42.86cqw of the column (the column is an inline-size container). */
+@media (min-width: 901px) {
+  .vl-story-visual {
+    align-self: stretch;
+    /* Room above the first beat and below the last, so the picture can
+       centre beside them too. */
+    margin-block: -120px;
+  }
+  .vl-sv-stick {
+    position: sticky;
+    top: calc(50vh - 42.86cqw);
+  }
+}
+.vl-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+}
+.vl-timeline::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.vl-timeline li {
+  position: relative;
+}
+.vl-timeline li + li {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.vl-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -36px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--drift);
+}
+.vl-timeline li.is-turn::before {
+  border-color: var(--agree);
+  background: var(--agree);
+}
+.vl-timeline-k {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a4a14;
+}
+.vl-timeline li.is-turn .vl-timeline-k {
+  color: var(--agree);
+}
+.vl-timeline-big {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.vl-timeline-num {
+  color: #9a4a14;
+}
+.vl-timeline li.is-turn .vl-timeline-num {
+  color: var(--agree);
+}
+.vl-timeline-small {
+  margin: 14px 0 0;
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* About story picture (StoryVisual): pieces for each beat fade and slide in
+   and out as the timeline scrolls, either way. */
+.vl-sv-piece {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 18));
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  pointer-events: none;
+}
+.vl-sv-piece.is-on {
+  opacity: 1;
+  transform: none;
+}
+.vl-sv-piece.is-dim {
+  opacity: 0.18;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-sv-piece {
+    transition: none;
+  }
+}
+.vl-sv-trace {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 20) calc(var(--u) * 22);
+  border: 1px solid rgba(47, 107, 79, 0.3);
+  border-radius: calc(var(--u) * 14);
+  background: var(--paper-2);
+  box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 60) calc(var(--u) * -36) rgba(28, 27, 24, 0.5);
+}
+.vl-sv-trace-k {
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 12);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--agree);
+}
+.vl-sv-trace-title {
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 15);
+  color: var(--ink);
+}
+.vl-sv-trace-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: calc(var(--u) * 8);
+  border-top: 1px solid var(--line-2);
+  font-size: calc(var(--u) * 15);
+  color: var(--ink);
+}
+.vl-sv-trace-row > span:first-child {
+  color: var(--ink-2);
+}
+.vl-sv-trace-gap {
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 34);
+  letter-spacing: -0.02em;
+  color: #9a4a14;
+}
+
+
+/* Notes index: a compact header, then a full-width cork board (the newest
+   note pinned left, the kinds as pinned scraps that filter the notes on the
+   right), then the rest as sticky notes in the same width. */
+/* Notes: the latest note pinned to an abstract cork board (the brand's
+   soft orange tint with a fine speckle), the rest as tossed sticky notes. */
+.vl-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin: 28px 0 clamp(40px, 5vw, 56px);
+  padding: clamp(20px, 2.4vw, 26px) clamp(20px, 3.5vw, 40px);
+  border-radius: 16px;
+  background-color: rgba(176, 87, 27, 0.09);
+  background-image:
+    radial-gradient(rgba(176, 87, 27, 0.16) 1px, transparent 1.4px),
+    radial-gradient(rgba(176, 87, 27, 0.1) 1px, transparent 1.6px);
+  background-size: 11px 11px, 17px 17px;
+  background-position: 0 0, 5px 8px;
+  box-shadow: inset 0 0 0 1px rgba(176, 87, 27, 0.14);
+}
+.vl-card.vl-board-note {
+  margin: 0;
+  min-height: 0;
+  padding: 26px 26px 20px;
+  transform: rotate(-1.2deg);
+}
+.vl-card.vl-board-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+.vl-board-note h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.vl-board-note p {
+  margin: 10px 0 16px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* A green pin through the top of the note. */
+.vl-board-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5b9a7c, var(--agree) 60%);
+  box-shadow: 0 3px 5px rgba(28, 27, 24, 0.3);
+  z-index: 1;
+}
+/* The wall: sticky notes in an even grid, each tossed a little. */
+.vl-notes-wall {
+  gap: 36px 28px;
+}
+.vl-notes-wall .vl-card p {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vl-notes-wall > a.vl-card:nth-of-type(3n + 1) {
+  transform: rotate(-1.6deg) translateY(6px);
+}
+.vl-notes-wall > a.vl-card:nth-of-type(3n + 2) {
+  transform: rotate(1.2deg) translateY(-4px);
+}
+.vl-notes-wall > a.vl-card:nth-of-type(3n) {
+  transform: rotate(-0.7deg) translateY(9px);
+}
+.vl-notes-wall > a.vl-card:hover {
+  transform: rotate(0deg) translateY(-5px) scale(1.02);
+}
+@media (max-width: 900px) {
+  .vl-notes-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .vl-notes-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* The kinds as small pinned scraps on the board; each filters the notes. */
+.vl-board-scraps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  align-content: center;
+}
+.vl-scrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 18px 14px 12px;
+  border: 0;
+  border-top: 3px solid var(--pillar);
+  border-radius: 2px;
+  background: var(--paper-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 1px 1px rgba(28, 27, 24, 0.14),
+    0 8px 14px -8px rgba(28, 27, 24, 0.3);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    opacity 0.2s var(--ease), background 0.2s var(--ease);
+}
+.vl-scrap:nth-child(4n + 1) {
+  transform: rotate(-2deg);
+}
+.vl-scrap:nth-child(4n + 2) {
+  transform: rotate(1.6deg) translateY(4px);
+}
+.vl-scrap:nth-child(4n + 3) {
+  transform: rotate(1deg) translateY(-2px);
+}
+.vl-scrap:nth-child(4n) {
+  transform: rotate(-1.3deg) translateY(3px);
+}
+.vl-scrap:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow:
+    0 2px 2px rgba(28, 27, 24, 0.16),
+    0 14px 22px -10px rgba(28, 27, 24, 0.38);
+}
+/* The chosen kind: bright white paper, a thicker strip in its colour,
+   straightened and lifted off the board. */
+.vl-scrap.is-on {
+  transform: rotate(0deg) translateY(-5px) scale(1.05);
+  background: #ffffff;
+  border-top-width: 6px;
+  box-shadow:
+    0 2px 3px rgba(28, 27, 24, 0.16),
+    0 18px 26px -12px rgba(28, 27, 24, 0.42);
+  z-index: 1;
+}
+/* With one kind chosen, the other scraps step back. */
+.vl-board-scraps.is-filtered .vl-scrap:not(.is-on) {
+  opacity: 0.55;
+}
+.vl-board-scraps.is-filtered .vl-scrap:not(.is-on):hover {
+  opacity: 1;
+}
+.vl-scrap:focus-visible {
+  outline: 2px solid var(--agree);
+  outline-offset: 2px;
+}
+.vl-scrap .n {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--pillar);
+}
+.vl-scrap .k {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.vl-scrap-pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5b9a7c, var(--agree) 60%);
+  box-shadow: 0 2px 3px rgba(28, 27, 24, 0.3);
+}
+@media (max-width: 900px) {
+  .vl-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vl-board-scraps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Byline: Aditi's writing portrait, name and date (notes and the featured note). */
+.vl-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.vl-byline img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+.vl-byline > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vl-byline-name {
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.vl-byline-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.vl-prose .vl-byline {
+  margin: 4px 0 26px;
+}
+
+/* About values as a letter from Aditi: her writing portrait on the left
+   (grey and paper colour built into the file, edges faded), the letter on the right,
+   the three values picked out in green, signed in her hand. */
+.vl-letter-body h3 {
+  margin: 28px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--agree);
+}
+.vl-letter-body p {
+  margin: 6px 0 0;
+  max-width: 50ch;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.vl-letter-body .mk {
+  color: var(--agree);
+}
+/* Her own signature (her drawing), in graphite on the paper colour. */
+.vl-letter-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 22px 0 0;
+}
+.vl-letter-sign img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  /* Sized so the P's downstroke lands in the gap between "Founder," and
+     "Darpan" below, as a real signature runs over a printed name. */
+  width: 112px;
+  height: auto;
+  margin: -6px 0 -20px -4px;
+  /* Graphite strokes on a transparent background, straightened 8 degrees:
+     no paper box to show and nothing to blend while it fades in. */
+}
+.vl-letter-sign span {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.vl-letter-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 55% 50%, #000 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 58% at 55% 50%, #000 48%, transparent 100%);
+}
+
+/* ============================================================
+   Cookie choice: EU, EEA, UK and Swiss visitors only, before any
+   analytics (src/components/AnalyticsNotice.tsx). Mounted outside
+   .vl so it also shows on /notebook, so it carries its own values.
+   Both buttons look the same: declining is as easy as accepting.
+   ============================================================ */
+.vl-consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  max-width: 320px;
+  padding: 14px 16px;
+  background: #fbfaf7;
+  color: #1c1b18;
+  border: 1px solid rgba(28, 27, 24, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px -12px rgba(28, 27, 24, 0.25);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.vl-consent p {
+  margin: 0 0 12px;
+}
+.vl-consent a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(28, 27, 24, 0.3);
+  text-underline-offset: 3px;
+}
+.vl-consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.vl-consent button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1c1b18;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  border-radius: 7px;
+  padding: 6px 14px;
+  transition: border-color 0.15s ease;
+}
+.vl-consent button:hover {
+  border-color: rgba(28, 27, 24, 0.36);
+}
+.vl-consent button:focus-visible {
+  outline: 2px solid #1c1b18;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .vl-consent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
