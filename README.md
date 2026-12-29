@@ -6,7 +6,7 @@ The code of [drpn.ai](https://drpn.ai), Darpan's website. It is TanStack Start, 
 
 ## Work on it
 
-Node 20 or 22.
+Node 22, the version Netlify builds with.
 
     npm ci
     npm run dev      # http://localhost:3000
