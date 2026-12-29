@@ -1,0 +1,127 @@
+[build]
+  command = "vite build"
+  publish = "dist/client"
+
+# The build prerenders every page to static HTML (see vite.config.ts). TanStack
+# Start's prerenderer spins up a local server and fetches itself over
+# http://localhost; force Node to resolve localhost to IPv4 so the server bind
+# and the fetch always agree, regardless of the build host's IPv6 loopback state.
+[build.environment]
+  NODE_OPTIONS = "--dns-result-order=ipv4first"
+  # PostHog project token: public, it ships in the browser bundle (src/lib/analytics.ts).
+  VITE_POSTHOG_KEY = "phc_paaLTDGwNkaYDL2VjUqJCksNviRpjNyvG4guonquaZZ7"
+
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
+  port = 8888
+
+# The Notes section moved from /writing to /notes (aligns with the page wording).
+# 301 the old paths so existing links and any indexed URLs don't break. force=true
+# so these win over the SSR catch-all.
+[[redirects]]
+  from = "/writing/*"
+  to = "/notes/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/writing"
+  to = "/notes"
+  status = 301
+  force = true
+
+# Notes clean-up (2026-11-14): articles merged into a hub, or removed, 301 to the
+# hub or the index. Old /writing/<slug> links reach these via the /writing/* rule.
+[[redirects]]
+  from = "/notes/a-taxonomy-of-reconciliation-differences"
+  to = "/notes/eight-kinds-of-difference-between-two-systems"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/why-shopify-deposits-never-match-sales"
+  to = "/notes/marketplace-payout-reconciliation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/reconciliation-spreadsheet-template"
+  to = "/notes/marketplace-payout-reconciliation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/bank-reconciliation-in-excel"
+  to = "/notes/marketplace-payout-reconciliation"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/find-missing-rows-in-excel-countif-match"
+  to = "/notes/reconcile-two-files-in-excel-with-xlookup"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/what-we-mean-when-we-say-primary-id"
+  to = "/notes/how-to-reconcile-two-systems-by-hand"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/ar-ap-reconciliation"
+  to = "/notes/netsuite-reconciliation-inventory-and-gl"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/can-an-ai-agent-reconcile-your-data"
+  to = "/notes/reconciliation-prompt-pack"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/prompting-ai-to-help-reconcile-two-files"
+  to = "/notes/reconciliation-prompt-pack"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/reconcile-two-files-with-an-ai-agent"
+  to = "/notes/reconciliation-prompt-pack"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/credit-card-and-expense-reconciliation"
+  to = "/notes"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/intercompany-reconciliation"
+  to = "/notes"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/bank-reconciliation-step-by-step"
+  to = "/notes"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/what-auditors-look-for"
+  to = "/notes"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notes/tick-and-tie-checklist"
+  to = "/notes"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/downloads/month-end-tick-and-tie-checklist.md"
+  to = "/notes"
+  status = 301
+  force = true
+
+# /why (the long-form essay) and /customers (placeholder logos) were
+# retired; send old links and indexed URLs to the homepage.
+[[redirects]]
+  from = "/why"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/customers"
+  to = "/"
+  status = 301
+  force = true
