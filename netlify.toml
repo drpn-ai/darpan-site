@@ -10,6 +10,7 @@
   NODE_OPTIONS = "--dns-result-order=ipv4first"
   # PostHog project token: public, it ships in the browser bundle (src/lib/analytics.ts).
   VITE_POSTHOG_KEY = "phc_paaLTDGwNkaYDL2VjUqJCksNviRpjNyvG4guonquaZZ7"
+  NODE_VERSION = "22"
 
 [dev]
   command = "npm run dev"
