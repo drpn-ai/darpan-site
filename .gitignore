@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.netlify/
+.DS_Store
+.superpowers/
+.gstack/
+esbuild.err
+
+# This repository is public: notes, plans and briefs never go in it.
+docs/

@@ -1,0 +1,5 @@
+# Safe to be public. One finding a line: file, rule, line number.
+# The made-up link code used by the analytics test.
+scripts/analytics.test.mjs:generic-api-key:16
+# PostHog's project token: it ships in every visitor's browser.
+netlify.toml:generic-api-key:12
