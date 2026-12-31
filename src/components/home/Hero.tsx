@@ -10,10 +10,10 @@ export function Hero() {
     <section className="vl-hero" aria-labelledby="vl-hero-heading">
       <div>
         <span className="vl-kicker vl-rise" style={rise(0)}>
-          For ops teams running Shopify, an OMS and an ERP
+          For teams running Shopify and NetSuite
         </span>
         <h1 id="vl-hero-heading" className="vl-rise" style={rise(1)}>
-          Every sync says it worked. Nobody{' '}
+          Every sync says it worked. Darpan{' '}
           <span className="mk">
             checks
             <MarkUnderline />
@@ -21,51 +21,78 @@ export function Hero() {
           that it did.
         </h1>
         <p className="vl-hero-lede vl-rise" style={rise(2)}>
-          Daily order reconciliation for ops teams. Tell Darpan, in plain words, how your business runs. Every day it
-          checks that each order, return and refund reached every system it
-          was meant to, and lists each one that didn&rsquo;t, with the team
-          that owns the fix.
+          Daily order reconciliation for ops teams. Every morning Darpan
+          reads yesterday&rsquo;s orders, returns and refunds in Shopify, your
+          order system and NetSuite. It lists each one that didn&rsquo;t make
+          it, with the team that fixes it.
         </p>
         <div className="vl-hero-cta vl-rise" style={rise(3)}>
           <a className="vl-cta" href={WALKTHROUGH_HREF}>
             Talk to us <span className="arr">&rarr;</span>
           </a>
-          <a className="vl-textlink" href="/tour">
-            Watch the four-minute tour <span aria-hidden>&#8599;</span>
+          <a className="vl-textlink" href="/tour/sample">
+            Open a sample morning <span aria-hidden>&rarr;</span>
           </a>
         </div>
-        <p className="vl-hero-proof vl-rise" style={rise(4)}>
-          Running every day at five-plus brands. Your first list arrives a
-          day after you connect.
-        </p>
       </div>
 
       <div className="vl-rise" style={rise(3)}>
         <BreakList
-          title="This morning · 06:00"
-          summary="2 open · 1 closed"
-          label="This morning's list: order 1053 never reached NetSuite, stuck in Packed, owned by the warehouse; the exchange for order 1049 hasn't shipped because the original order is unfulfilled, owned by ops; order 1031 is now in NetSuite and closed."
+          title="Tuesday, 6:00 am"
+          summary="4 open · 9 closed"
+          label="Tuesday’s list. Order 8H-24624 isn’t in NetSuite: its payment is still pending in Shopify, for ops, open 2 days. The exchange on 8H-23019 isn’t in NetSuite: the original order isn’t marked shipped, for ops, open 2 days. Order 8H-24431 now has its invoice, and is closed."
           items={[
             {
-              text: 'Order 1053 never reached NetSuite',
-              meta: 'cause: stuck in Packed · owner: warehouse',
+              text: 'Order 8H-24624 isn’t in NetSuite',
+              meta: 'payment still pending in Shopify · for ops',
               state: 'open',
-              badge: 'day 1',
+              badge: 'open 2 days',
             },
             {
-              text: 'Exchange for order 1049 hasn’t shipped',
-              meta: 'cause: original order unfulfilled · owner: ops',
+              text: 'Exchange on 8H-23019 isn’t in NetSuite',
+              meta: 'original order not marked shipped · for ops',
               state: 'open',
-              badge: 'day 1',
+              badge: 'open 2 days',
             },
             {
-              text: 'Order 1031 now in NetSuite',
+              text: 'Order 8H-24431 now has its invoice',
               meta: 'seen fixed by this morning’s check',
               state: 'closed',
               badge: 'closed',
             },
           ]}
         />
+      </div>
+    </section>
+  )
+}
+
+const DOORS = [
+  { href: '/netsuite', k: 'We use NetSuite', h: 'See what didn’t arrive.', p: 'Yesterday’s orders, returns and refunds, checked against your books.' },
+  { href: '/product/pulse', k: 'We have a big sale coming', h: 'Find out the same day.', p: 'Pulse tells your team when orders stop moving, in time to ship them.' },
+  { href: '/agents', k: 'Show me the agents', h: 'Tell Darpan your rule.', p: 'One agent writes the check, another suggests the cause. You approve both.' },
+] as const
+
+/** Three ways in, for three different needs. */
+export function Doors() {
+  return (
+    <section className="vl-band vl-home-doors" aria-labelledby="vl-doors-heading">
+      <div className="vl-wrap">
+        <h2 className="vl-ww-h is-first" id="vl-doors-heading">
+          Start where you are
+        </h2>
+        <div className="vl-doors is-three">
+          {DOORS.map((d) => (
+            <a className="vl-door" href={d.href} key={d.href} data-reveal>
+              <span className="k">{d.k}</span>
+              <h3>{d.h}</h3>
+              <p>{d.p}</p>
+              <span className="go" aria-hidden>
+                &rarr;
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )

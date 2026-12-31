@@ -1,9 +1,9 @@
 # A copy-paste prompt pack for matching two files
 
-The directions an AI assistant actually needs to help you reconcile two files —
-copy-paste, in order, tool-agnostic. Works with any capable assistant that can
-write and run code (a code interpreter / data-analysis tool). The discipline is
-in what you ask, not which model answers.
+The directions an AI assistant needs to help you reconcile two files. Copy and
+paste them in order. They work with any capable assistant that can write and run
+code (a code interpreter / data-analysis tool). What matters is what you ask,
+not which model answers.
 
 ## The one rule
 
@@ -17,7 +17,7 @@ Confirm the output between each step before you paste the next prompt. Replace
 
 ---
 
-## Prompt 0 — standing instructions (paste once, at the top)
+## Prompt 0: standing instructions (paste once, at the top)
 
 ```
 You are helping me reconcile two data files. Follow these rules for the whole
@@ -30,7 +30,7 @@ session:
 - When unsure, stop and ask. Do not guess a key, a mapping, or a number.
 ```
 
-## Prompt 1 — census the files before matching anything
+## Prompt 1: census the files before matching anything
 
 ```
 Here are two files: system_a.csv and system_b.csv.
@@ -43,7 +43,7 @@ in B. Flag any format differences (currency units, date formats, casing).
 Do not compute differences yet.
 ```
 
-## Prompt 2 — propose the join key (and justify it)
+## Prompt 2: propose the join key (and justify it)
 
 ```
 Propose the minimal set of columns that uniquely identifies a row in each file.
@@ -53,7 +53,7 @@ in each file and prints whether the proposed key is actually unique. Reason from
 the column meanings; do not assume.
 ```
 
-## Prompt 3 — write the merge as code I can read
+## Prompt 3: write the merge as code I can read
 
 ```
 Write Python (pandas) that:
@@ -63,7 +63,7 @@ Write Python (pandas) that:
 Show me the code first. Don't run it until I say go.
 ```
 
-## Prompt 4 — show only the real differences
+## Prompt 4: show only the real differences
 
 ```
 Go. After the merge, for rows present in BOTH files, compute the difference in
@@ -72,7 +72,7 @@ sorted largest-first. Do not summarize the numbers in prose. Also print the full
 left_only and right_only rows — those are the missing records, not noise.
 ```
 
-## Prompt 5 — classify the differences (model earns its keep)
+## Prompt 5: classify the differences
 
 ```
 Here is the list of nonzero differences you just printed. Do NOT change any
@@ -81,7 +81,7 @@ fee/adjustment, value error, or missing record. Give a one-line reason per row
 based on the columns available. Flag any you can't classify with confidence.
 ```
 
-## Prompt 6 — explain one exception to a human
+## Prompt 6: explain one exception to a human
 
 ```
 Take row <KEY=...>. Context: <e.g. order placed May 2, refund issued May 9,
@@ -90,7 +90,7 @@ the difference for a finance reviewer. If the numbers don't support your
 explanation, say so instead of forcing one.
 ```
 
-## Prompt 7 — verification you run yourself
+## Prompt 7: verification you run yourself
 
 ```
 Print three things so I can check your work:
@@ -99,19 +99,19 @@ Print three things so I can check your work:
 - 3 specific rows traced end to end, including one that should NOT match
 ```
 Compare the two file totals to a number you already trust (a gross sales figure,
-a known deposit, last month's balance). If the totals don't tie, stop — the
+a known deposit, last month's balance). If the totals don't tie, stop: the
 merge dropped or doubled something.
 
 ---
 
 ## What the pack does NOT do
 
-It doesn't make the model trustworthy at arithmetic — it routes every number
-through code so you never have to trust it. It doesn't replace a repeatable
+It doesn't make the model good at arithmetic. It has code work out every number,
+so you never have to take the model's word for one. It doesn't replace a repeatable
 system once the same reconciliation runs every week. And it can't reconcile data
 you don't have: if a platform nets fees or holds a reserve, you still need the
 settlement report.
 
-Backed by real operator threads — r/FPandA ("AI solutions require very clear
+Based on real threads by people who do this work: r/FPandA ("AI solutions require very clear
 directions") and r/BusinessIntelligence (agentic accuracy drifts without
 maintained instructions). Tool-agnostic and free to reuse. Nothing to buy.

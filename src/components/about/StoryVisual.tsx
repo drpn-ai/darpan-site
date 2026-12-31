@@ -40,7 +40,7 @@ export function StoryVisual({ step }: { step: number }) {
     <div
       className="vl-col vl-sv"
       role="img"
-      aria-label="A picture that follows the story: a month-end refunds sheet full of missing credit memos and late-night messages; a note about writing off $40,000; the same breaks the next month; one break traced back to an ordinary day, found 27 days later; then a morning list where each break is a day old with an owner; and finally every break closed at the source and the month closed in a few hours."
+      aria-label="A picture that follows the story: a month-end refunds sheet full of missing credit memos and late-night messages; a note about writing off $40,000; the same breaks the next month; one break traced back to an ordinary day, found 27 days later; then a morning list where each break is a day old and has a team; and finally every break closed at the source and the month closed in a few hours."
     >
       <Piece on={[0, 1, 2]} dim={[3]} step={step}>
         <div className="vl-col-item vl-col-sheet" style={at(26, 70, 304, -3)}>
@@ -72,7 +72,7 @@ export function StoryVisual({ step }: { step: number }) {
         <Msg
           style={at(302, 44, 236, 2)}
           initial="F"
-          who="Finance · 11:52 PM"
+          who="Finance · 11:52 pm"
           text="Are the numbers ready for the board?"
         />
       </Piece>
@@ -81,7 +81,7 @@ export function StoryVisual({ step }: { step: number }) {
           className="vl-col-item vl-col-chip is-night"
           style={at(34, 372, undefined, -4)}
         >
-          2:14 AM · night 3
+          2:14 am · night 3
         </div>
       </Piece>
       <Piece on={[1]} step={step}>
@@ -94,7 +94,7 @@ export function StoryVisual({ step }: { step: number }) {
         <Msg
           style={at(296, 120, 236, -1.5)}
           initial="R"
-          who="Retail ops · 1:37 AM"
+          who="Retail ops · 1:37 am"
           text="Same backorders as last month. Patch them again?"
         />
       </Piece>
@@ -128,19 +128,19 @@ export function StoryVisual({ step }: { step: number }) {
       <Piece on={[4]} step={step}>
         <ListCard
           style={at(20, 70, 356)}
-          title="This morning · 06:00"
+          title="This morning, 6:00 am"
           summary="2 open"
           rows={[
             {
               text: 'Refund has no credit memo',
-              meta: 'owner: finance',
-              badge: 'day 1',
+              meta: 'for finance',
+              badge: 'new today',
               open: true,
             },
             {
               text: 'Order on backorder, stock short',
-              meta: 'owner: retail ops',
-              badge: 'day 1',
+              meta: 'for ops',
+              badge: 'new today',
               open: true,
             },
           ]}
@@ -148,14 +148,14 @@ export function StoryVisual({ step }: { step: number }) {
       </Piece>
       <Piece on={[4]} step={step}>
         <div className="vl-col-item vl-col-chip is-day" style={at(20, 352)}>
-          Found the morning after
+          Found the next morning
         </div>
       </Piece>
 
       <Piece on={[5]} step={step}>
         <ListCard
           style={at(20, 60, 356)}
-          title="This morning · 06:00"
+          title="This morning, 6:00 am"
           summary="2 closed"
           rows={[
             {
@@ -177,7 +177,7 @@ export function StoryVisual({ step }: { step: number }) {
         <Msg
           style={at(368, 116, 182)}
           initial="F"
-          who="Finance · 10:05 AM"
+          who="Finance · 10:05 am"
           text="Close is done. Board numbers are in."
         />
       </Piece>

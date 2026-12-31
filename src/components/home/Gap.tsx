@@ -1,3 +1,5 @@
+import { To } from '@/components/sub/Sections'
+
 export function Gap() {
   return (
     <section className="vl-band" id="gap" aria-labelledby="vl-gap-heading">
@@ -24,11 +26,18 @@ export function Gap() {
           <div className="vl-mv-cell verify">
             <span className="k">Day 1 &middot; with Darpan</span>
             <p>
-              The order is a finding in today&rsquo;s audit. Operations knows
-              why, and fixes it before lunch.
+              The order is on{' '}
+              <To page="/product/audit">this morning&rsquo;s list</To> as a
+              break, one thing that didn&rsquo;t line up. Operations knows why,
+              and fixes it before lunch.
             </p>
           </div>
         </div>
+        <p className="vl-band-link" data-reveal>
+          <a className="vl-textlink" href="/netsuite/connectors">
+            Where this leaves your connector <span aria-hidden>&rarr;</span>
+          </a>
+        </p>
       </div>
     </section>
   )

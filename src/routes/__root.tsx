@@ -8,6 +8,8 @@ import '@fontsource/patrick-hand/400.css'
 import '../styles.css'
 import '../styles.operational.css'
 import { AnalyticsNotice } from '@/components/AnalyticsNotice'
+import { PageClose } from '@/components/PageClose'
+import { VlPage } from '@/components/VlChrome'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,12 +28,12 @@ export const Route = createRootRoute({
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: 'Darpan' },
       { property: 'og:locale', content: 'en_US' },
-      { property: 'og:image', content: 'https://drpn.ai/og-card-v2.png' },
+      { property: 'og:image', content: 'https://drpn.ai/og-card-v3.png' },
       { property: 'og:image:width', content: '2400' },
       { property: 'og:image:height', content: '1260' },
-      { property: 'og:image:alt', content: 'Darpan: every sync says it worked. Nobody checks that it did.' },
-      { name: 'twitter:image', content: 'https://drpn.ai/og-card-v2.png' },
-      { name: 'twitter:image:alt', content: 'Darpan: every sync says it worked. Nobody checks that it did.' },
+      { property: 'og:image:alt', content: 'Every sync says it worked. Darpan checks that it did.' },
+      { name: 'twitter:image', content: 'https://drpn.ai/og-card-v3.png' },
+      { name: 'twitter:image:alt', content: 'Every sync says it worked. Darpan checks that it did.' },
       {
         property: 'og:title',
         content: 'Darpan — daily order reconciliation for ops teams',
@@ -55,7 +57,26 @@ export const Route = createRootRoute({
     links: [],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
+
+/** The 404 page: any address the site doesn't have. */
+function NotFound() {
+  return (
+    <VlPage>
+      <section className="vl-band">
+        <div className="vl-wrap">
+          <h1 className="vl-lost">There’s no page at this address.</h1>
+          <p className="vl-ww-foot">
+            It may have moved, or the link may have a typo. Start from <a className="vl-in" href="/">the home page</a>,{' '}
+            <a className="vl-in" href="/product">what Darpan does</a> or <a className="vl-in" href="/notes">our notes</a>.
+          </p>
+        </div>
+      </section>
+      <PageClose title="Can’t find something? Ask us." link={{ href: '/tour/sample', label: 'Open a sample morning' }} />
+    </VlPage>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

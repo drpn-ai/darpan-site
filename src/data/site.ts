@@ -1,5 +1,6 @@
 // Facts shared across pages, so the homepage and the deeper pages cannot drift
 // apart.
+import { nameOf, trailTo } from './nav'
 
 export const SITE_URL = 'https://drpn.ai'
 
@@ -40,6 +41,14 @@ export function breadcrumbNode(trail: ReadonlyArray<readonly [name: string, path
       item: `${SITE_URL}${path}`,
     })),
   }
+}
+
+// The two nodes every page in the site tree sends: itself and the way to it.
+export function pageGraph(path: string, title: string, description: string, type?: string) {
+  return [
+    webPageNode(path, title, description, type),
+    breadcrumbNode(trailTo(path).map((page) => [nameOf(page.href), page.href] as const)),
+  ]
 }
 
 // Question-and-answer pairs that are also shown on the page, as FAQPage.
@@ -85,47 +94,54 @@ export function pageHead(path: string, title: string, description: string) {
 // nothing on machines without a mail client.
 export const WALKTHROUGH_HREF = '/talk'
 
-export const NAV_ITEMS: ReadonlyArray<readonly [label: string, href: string]> =
-  [
-    ['Agent', '/agent'],
-    ['Integrations', '/works-with'],
-    ['Tour', '/tour'],
-    ['Security', '/security'],
-    ['Notes', '/notes'],
-    ['About', '/about'],
-  ]
-
-export type Connector = { name: string; reads: string }
+export type Connector = {
+  name: string
+  reads: string
+  /** The page that says more about it. */
+  page?: string
+}
 
 export const CONNECTORS: readonly Connector[] = [
   {
     name: 'POS and ecommerce',
-    reads: 'Orders, payments, fulfilments, refunds, returns and exchanges.',
+    reads: 'Orders, payments, fulfillments, refunds, returns, exchanges and products.',
+    page: '/integrations/shopify',
   },
   {
     name: 'Order management',
     reads: 'Orders, shipments, returns and payments.',
+    page: '/integrations/hotwax',
   },
   {
     name: 'ERP',
     reads:
-      'Sales orders, fulfilments, invoices, return authorizations and credit memos, through queries you can preview.',
-  },
-  {
-    name: 'Payments and returns',
-    reads: 'Charges, refunds, payouts, disputes and return requests.',
-  },
-  {
-    name: 'Warehouses and shipping',
-    reads: 'Shipments, tracking, inventory and receipts.',
+      'Sales orders, cash sales, fulfillments, item receipts, invoices, return authorizations, credit memos, refunds and deposits, through queries you can preview.',
+    page: '/netsuite/access',
   },
   {
     name: 'Databases',
     reads: 'The rows a SELECT you write returns, through a read-only account.',
+    page: '/integrations/databases',
   },
   {
     name: 'Files over SFTP',
     reads: 'CSV and JSON files dropped in a folder.',
+    page: '/integrations/files',
+  },
+  {
+    name: 'Slack and Google Chat',
+    reads: 'The names of your Slack channels, and never a message.',
+    page: '/integrations/slack',
+  },
+  {
+    name: 'Meetings, emails and pages',
+    reads:
+      'Only what someone on your team connects, forwards or picks for Scout. Darpan keeps the change, its dates and one quoted sentence.',
+    page: '/agents/scout',
+  },
+  {
+    name: 'Everything else',
+    reads: 'Nothing, until you connect it.',
   },
 ]
 
@@ -139,24 +155,23 @@ export const SECURITY_FACTS: readonly SecurityFact[] = [
   {
     id: 'no-changes',
     heading: 'It doesn’t change your records.',
-    body:
-      'Darpan only reads from the systems you connect. It never edits an order, a return or a row.',
+    body: 'Darpan reads your orders, returns and refunds, and never changes one.',
   },
   {
     id: 'sealed',
     heading: 'Credentials stay sealed.',
-    body: 'Passwords, API tokens and private keys are stored encrypted and can’t be read back once saved.',
+    body: 'Passwords, API tokens and private keys are stored encrypted, and never shown again once saved.',
   },
   {
     id: 'own-lane',
     heading: 'Your records stay yours.',
-    body: 'Every company works in its own space. No other company can see your orders, returns or refunds, and you never see theirs.',
+    body: 'Every company works in its own space. No other Darpan customer can see your orders or refunds.',
   },
 ]
 
 // The three Notes shown on the homepage: the ones that read as operations.
 export const HOME_NOTE_SLUGS = [
-  'reconcile-your-integration-dropped-records',
+  'reconcile-shopify-orders-against-your-erp',
+  'how-to-reconcile-two-systems-by-hand',
   'spreadsheet-to-system-migration-checklist',
-  'fuzzy-matching-records',
 ] as const

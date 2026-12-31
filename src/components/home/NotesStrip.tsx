@@ -24,7 +24,7 @@ export function NotesStrip() {
               href={`/notes/${entry.slug}`}
               style={
                 {
-                  '--pillar': pillarColor[entry.category] ?? '#8a867a',
+                  '--pillar': pillarColor[entry.category] ?? 'var(--ink-3)',
                 } as CSSProperties
               }
             >

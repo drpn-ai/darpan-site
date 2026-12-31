@@ -11,18 +11,42 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AgentRouteImport } from './routes/agent'
-import { Route as NotebookRouteImport } from './routes/notebook'
+import { Route as ConsultantsRouteImport } from './routes/consultants'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as TalkRouteImport } from './routes/talk'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TourRouteImport } from './routes/tour'
+import { Route as AgentsIndexRouteImport } from './routes/agents/index'
+import { Route as AgentsAdvisorRouteImport } from './routes/agents/advisor'
+import { Route as AgentsAnalystRouteImport } from './routes/agents/analyst'
+import { Route as AgentsBuilderRouteImport } from './routes/agents/builder'
+import { Route as AgentsInvestigatorRouteImport } from './routes/agents/investigator'
+import { Route as AgentsReporterRouteImport } from './routes/agents/reporter'
+import { Route as AgentsScoutRouteImport } from './routes/agents/scout'
+import { Route as IntegrationsIndexRouteImport } from './routes/integrations/index'
+import { Route as IntegrationsClaudeRouteImport } from './routes/integrations/claude'
+import { Route as IntegrationsDatabasesRouteImport } from './routes/integrations/databases'
+import { Route as IntegrationsFilesRouteImport } from './routes/integrations/files'
+import { Route as IntegrationsHotwaxRouteImport } from './routes/integrations/hotwax'
+import { Route as IntegrationsShopifyRouteImport } from './routes/integrations/shopify'
+import { Route as IntegrationsSlackRouteImport } from './routes/integrations/slack'
+import { Route as NetsuiteIndexRouteImport } from './routes/netsuite/index'
+import { Route as NetsuiteAccessRouteImport } from './routes/netsuite/access'
+import { Route as NetsuiteConnectorsRouteImport } from './routes/netsuite/connectors'
+import { Route as NetsuiteGoLiveRouteImport } from './routes/netsuite/go-live'
+import { Route as NetsuiteOrdersRouteImport } from './routes/netsuite/orders'
+import { Route as NetsuiteReturnsRouteImport } from './routes/netsuite/returns'
+import { Route as NetsuiteRulesRouteImport } from './routes/netsuite/rules'
 import { Route as NotesIndexRouteImport } from './routes/notes/index'
 import { Route as NotesSlugRouteImport } from './routes/notes/$slug'
-import { Route as WorksWithIndexRouteImport } from './routes/works-with/index'
-import { Route as WorksWithPairRouteImport } from './routes/works-with/$pair'
+import { Route as ProductIndexRouteImport } from './routes/product/index'
+import { Route as ProductAuditRouteImport } from './routes/product/audit'
+import { Route as ProductInsightRouteImport } from './routes/product/insight'
+import { Route as ProductPulseRouteImport } from './routes/product/pulse'
+import { Route as ProductRunRouteImport } from './routes/product/run'
+import { Route as TourIndexRouteImport } from './routes/tour/index'
+import { Route as TourSampleRouteImport } from './routes/tour/sample'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,14 +58,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AgentRoute = AgentRouteImport.update({
-  id: '/agent',
-  path: '/agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotebookRoute = NotebookRouteImport.update({
-  id: '/notebook',
-  path: '/notebook',
+const ConsultantsRoute = ConsultantsRouteImport.update({
+  id: '/consultants',
+  path: '/consultants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotesRoute = NotesRouteImport.update({
@@ -69,9 +88,109 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TourRoute = TourRouteImport.update({
-  id: '/tour',
-  path: '/tour',
+const AgentsIndexRoute = AgentsIndexRouteImport.update({
+  id: '/agents/',
+  path: '/agents/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsAdvisorRoute = AgentsAdvisorRouteImport.update({
+  id: '/agents/advisor',
+  path: '/agents/advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsAnalystRoute = AgentsAnalystRouteImport.update({
+  id: '/agents/analyst',
+  path: '/agents/analyst',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsBuilderRoute = AgentsBuilderRouteImport.update({
+  id: '/agents/builder',
+  path: '/agents/builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsInvestigatorRoute = AgentsInvestigatorRouteImport.update({
+  id: '/agents/investigator',
+  path: '/agents/investigator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsReporterRoute = AgentsReporterRouteImport.update({
+  id: '/agents/reporter',
+  path: '/agents/reporter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsScoutRoute = AgentsScoutRouteImport.update({
+  id: '/agents/scout',
+  path: '/agents/scout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsIndexRoute = IntegrationsIndexRouteImport.update({
+  id: '/integrations/',
+  path: '/integrations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsClaudeRoute = IntegrationsClaudeRouteImport.update({
+  id: '/integrations/claude',
+  path: '/integrations/claude',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsDatabasesRoute = IntegrationsDatabasesRouteImport.update({
+  id: '/integrations/databases',
+  path: '/integrations/databases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsFilesRoute = IntegrationsFilesRouteImport.update({
+  id: '/integrations/files',
+  path: '/integrations/files',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsHotwaxRoute = IntegrationsHotwaxRouteImport.update({
+  id: '/integrations/hotwax',
+  path: '/integrations/hotwax',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsShopifyRoute = IntegrationsShopifyRouteImport.update({
+  id: '/integrations/shopify',
+  path: '/integrations/shopify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsSlackRoute = IntegrationsSlackRouteImport.update({
+  id: '/integrations/slack',
+  path: '/integrations/slack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteIndexRoute = NetsuiteIndexRouteImport.update({
+  id: '/netsuite/',
+  path: '/netsuite/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteAccessRoute = NetsuiteAccessRouteImport.update({
+  id: '/netsuite/access',
+  path: '/netsuite/access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteConnectorsRoute = NetsuiteConnectorsRouteImport.update({
+  id: '/netsuite/connectors',
+  path: '/netsuite/connectors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteGoLiveRoute = NetsuiteGoLiveRouteImport.update({
+  id: '/netsuite/go-live',
+  path: '/netsuite/go-live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteOrdersRoute = NetsuiteOrdersRouteImport.update({
+  id: '/netsuite/orders',
+  path: '/netsuite/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteReturnsRoute = NetsuiteReturnsRouteImport.update({
+  id: '/netsuite/returns',
+  path: '/netsuite/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetsuiteRulesRoute = NetsuiteRulesRouteImport.update({
+  id: '/netsuite/rules',
+  path: '/netsuite/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotesIndexRoute = NotesIndexRouteImport.update({
@@ -84,128 +203,321 @@ const NotesSlugRoute = NotesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => NotesRoute,
 } as any)
-const WorksWithIndexRoute = WorksWithIndexRouteImport.update({
-  id: '/works-with/',
-  path: '/works-with/',
+const ProductIndexRoute = ProductIndexRouteImport.update({
+  id: '/product/',
+  path: '/product/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorksWithPairRoute = WorksWithPairRouteImport.update({
-  id: '/works-with/$pair',
-  path: '/works-with/$pair',
+const ProductAuditRoute = ProductAuditRouteImport.update({
+  id: '/product/audit',
+  path: '/product/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductInsightRoute = ProductInsightRouteImport.update({
+  id: '/product/insight',
+  path: '/product/insight',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductPulseRoute = ProductPulseRouteImport.update({
+  id: '/product/pulse',
+  path: '/product/pulse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductRunRoute = ProductRunRouteImport.update({
+  id: '/product/run',
+  path: '/product/run',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourIndexRoute = TourIndexRouteImport.update({
+  id: '/tour/',
+  path: '/tour/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourSampleRoute = TourSampleRouteImport.update({
+  id: '/tour/sample',
+  path: '/tour/sample',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/agent': typeof AgentRoute
-  '/notebook': typeof NotebookRoute
+  '/consultants': typeof ConsultantsRoute
   '/notes': typeof NotesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
-  '/tour': typeof TourRoute
+  '/agents/advisor': typeof AgentsAdvisorRoute
+  '/agents/analyst': typeof AgentsAnalystRoute
+  '/agents/builder': typeof AgentsBuilderRoute
+  '/agents/investigator': typeof AgentsInvestigatorRoute
+  '/agents/reporter': typeof AgentsReporterRoute
+  '/agents/scout': typeof AgentsScoutRoute
+  '/integrations/claude': typeof IntegrationsClaudeRoute
+  '/integrations/databases': typeof IntegrationsDatabasesRoute
+  '/integrations/files': typeof IntegrationsFilesRoute
+  '/integrations/hotwax': typeof IntegrationsHotwaxRoute
+  '/integrations/shopify': typeof IntegrationsShopifyRoute
+  '/integrations/slack': typeof IntegrationsSlackRoute
+  '/netsuite/access': typeof NetsuiteAccessRoute
+  '/netsuite/connectors': typeof NetsuiteConnectorsRoute
+  '/netsuite/go-live': typeof NetsuiteGoLiveRoute
+  '/netsuite/orders': typeof NetsuiteOrdersRoute
+  '/netsuite/returns': typeof NetsuiteReturnsRoute
+  '/netsuite/rules': typeof NetsuiteRulesRoute
   '/notes/$slug': typeof NotesSlugRoute
-  '/works-with/$pair': typeof WorksWithPairRoute
+  '/product/audit': typeof ProductAuditRoute
+  '/product/insight': typeof ProductInsightRoute
+  '/product/pulse': typeof ProductPulseRoute
+  '/product/run': typeof ProductRunRoute
+  '/tour/sample': typeof TourSampleRoute
+  '/agents/': typeof AgentsIndexRoute
+  '/integrations/': typeof IntegrationsIndexRoute
+  '/netsuite/': typeof NetsuiteIndexRoute
   '/notes/': typeof NotesIndexRoute
-  '/works-with/': typeof WorksWithIndexRoute
+  '/product/': typeof ProductIndexRoute
+  '/tour/': typeof TourIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/agent': typeof AgentRoute
-  '/notebook': typeof NotebookRoute
+  '/consultants': typeof ConsultantsRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
-  '/tour': typeof TourRoute
+  '/agents/advisor': typeof AgentsAdvisorRoute
+  '/agents/analyst': typeof AgentsAnalystRoute
+  '/agents/builder': typeof AgentsBuilderRoute
+  '/agents/investigator': typeof AgentsInvestigatorRoute
+  '/agents/reporter': typeof AgentsReporterRoute
+  '/agents/scout': typeof AgentsScoutRoute
+  '/integrations/claude': typeof IntegrationsClaudeRoute
+  '/integrations/databases': typeof IntegrationsDatabasesRoute
+  '/integrations/files': typeof IntegrationsFilesRoute
+  '/integrations/hotwax': typeof IntegrationsHotwaxRoute
+  '/integrations/shopify': typeof IntegrationsShopifyRoute
+  '/integrations/slack': typeof IntegrationsSlackRoute
+  '/netsuite/access': typeof NetsuiteAccessRoute
+  '/netsuite/connectors': typeof NetsuiteConnectorsRoute
+  '/netsuite/go-live': typeof NetsuiteGoLiveRoute
+  '/netsuite/orders': typeof NetsuiteOrdersRoute
+  '/netsuite/returns': typeof NetsuiteReturnsRoute
+  '/netsuite/rules': typeof NetsuiteRulesRoute
   '/notes/$slug': typeof NotesSlugRoute
-  '/works-with/$pair': typeof WorksWithPairRoute
+  '/product/audit': typeof ProductAuditRoute
+  '/product/insight': typeof ProductInsightRoute
+  '/product/pulse': typeof ProductPulseRoute
+  '/product/run': typeof ProductRunRoute
+  '/tour/sample': typeof TourSampleRoute
+  '/agents': typeof AgentsIndexRoute
+  '/integrations': typeof IntegrationsIndexRoute
+  '/netsuite': typeof NetsuiteIndexRoute
   '/notes': typeof NotesIndexRoute
-  '/works-with': typeof WorksWithIndexRoute
+  '/product': typeof ProductIndexRoute
+  '/tour': typeof TourIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/agent': typeof AgentRoute
-  '/notebook': typeof NotebookRoute
+  '/consultants': typeof ConsultantsRoute
   '/notes': typeof NotesRouteWithChildren
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
-  '/tour': typeof TourRoute
+  '/agents/advisor': typeof AgentsAdvisorRoute
+  '/agents/analyst': typeof AgentsAnalystRoute
+  '/agents/builder': typeof AgentsBuilderRoute
+  '/agents/investigator': typeof AgentsInvestigatorRoute
+  '/agents/reporter': typeof AgentsReporterRoute
+  '/agents/scout': typeof AgentsScoutRoute
+  '/integrations/claude': typeof IntegrationsClaudeRoute
+  '/integrations/databases': typeof IntegrationsDatabasesRoute
+  '/integrations/files': typeof IntegrationsFilesRoute
+  '/integrations/hotwax': typeof IntegrationsHotwaxRoute
+  '/integrations/shopify': typeof IntegrationsShopifyRoute
+  '/integrations/slack': typeof IntegrationsSlackRoute
+  '/netsuite/access': typeof NetsuiteAccessRoute
+  '/netsuite/connectors': typeof NetsuiteConnectorsRoute
+  '/netsuite/go-live': typeof NetsuiteGoLiveRoute
+  '/netsuite/orders': typeof NetsuiteOrdersRoute
+  '/netsuite/returns': typeof NetsuiteReturnsRoute
+  '/netsuite/rules': typeof NetsuiteRulesRoute
   '/notes/$slug': typeof NotesSlugRoute
-  '/works-with/$pair': typeof WorksWithPairRoute
+  '/product/audit': typeof ProductAuditRoute
+  '/product/insight': typeof ProductInsightRoute
+  '/product/pulse': typeof ProductPulseRoute
+  '/product/run': typeof ProductRunRoute
+  '/tour/sample': typeof TourSampleRoute
+  '/agents/': typeof AgentsIndexRoute
+  '/integrations/': typeof IntegrationsIndexRoute
+  '/netsuite/': typeof NetsuiteIndexRoute
   '/notes/': typeof NotesIndexRoute
-  '/works-with/': typeof WorksWithIndexRoute
+  '/product/': typeof ProductIndexRoute
+  '/tour/': typeof TourIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/agent'
-    | '/notebook'
+    | '/consultants'
     | '/notes'
     | '/privacy'
     | '/security'
     | '/talk'
     | '/terms'
-    | '/tour'
+    | '/agents/advisor'
+    | '/agents/analyst'
+    | '/agents/builder'
+    | '/agents/investigator'
+    | '/agents/reporter'
+    | '/agents/scout'
+    | '/integrations/claude'
+    | '/integrations/databases'
+    | '/integrations/files'
+    | '/integrations/hotwax'
+    | '/integrations/shopify'
+    | '/integrations/slack'
+    | '/netsuite/access'
+    | '/netsuite/connectors'
+    | '/netsuite/go-live'
+    | '/netsuite/orders'
+    | '/netsuite/returns'
+    | '/netsuite/rules'
     | '/notes/$slug'
-    | '/works-with/$pair'
+    | '/product/audit'
+    | '/product/insight'
+    | '/product/pulse'
+    | '/product/run'
+    | '/tour/sample'
+    | '/agents/'
+    | '/integrations/'
+    | '/netsuite/'
     | '/notes/'
-    | '/works-with/'
+    | '/product/'
+    | '/tour/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/agent'
-    | '/notebook'
+    | '/consultants'
     | '/privacy'
     | '/security'
     | '/talk'
     | '/terms'
-    | '/tour'
+    | '/agents/advisor'
+    | '/agents/analyst'
+    | '/agents/builder'
+    | '/agents/investigator'
+    | '/agents/reporter'
+    | '/agents/scout'
+    | '/integrations/claude'
+    | '/integrations/databases'
+    | '/integrations/files'
+    | '/integrations/hotwax'
+    | '/integrations/shopify'
+    | '/integrations/slack'
+    | '/netsuite/access'
+    | '/netsuite/connectors'
+    | '/netsuite/go-live'
+    | '/netsuite/orders'
+    | '/netsuite/returns'
+    | '/netsuite/rules'
     | '/notes/$slug'
-    | '/works-with/$pair'
+    | '/product/audit'
+    | '/product/insight'
+    | '/product/pulse'
+    | '/product/run'
+    | '/tour/sample'
+    | '/agents'
+    | '/integrations'
+    | '/netsuite'
     | '/notes'
-    | '/works-with'
+    | '/product'
+    | '/tour'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/agent'
-    | '/notebook'
+    | '/consultants'
     | '/notes'
     | '/privacy'
     | '/security'
     | '/talk'
     | '/terms'
-    | '/tour'
+    | '/agents/advisor'
+    | '/agents/analyst'
+    | '/agents/builder'
+    | '/agents/investigator'
+    | '/agents/reporter'
+    | '/agents/scout'
+    | '/integrations/claude'
+    | '/integrations/databases'
+    | '/integrations/files'
+    | '/integrations/hotwax'
+    | '/integrations/shopify'
+    | '/integrations/slack'
+    | '/netsuite/access'
+    | '/netsuite/connectors'
+    | '/netsuite/go-live'
+    | '/netsuite/orders'
+    | '/netsuite/returns'
+    | '/netsuite/rules'
     | '/notes/$slug'
-    | '/works-with/$pair'
+    | '/product/audit'
+    | '/product/insight'
+    | '/product/pulse'
+    | '/product/run'
+    | '/tour/sample'
+    | '/agents/'
+    | '/integrations/'
+    | '/netsuite/'
     | '/notes/'
-    | '/works-with/'
+    | '/product/'
+    | '/tour/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AgentRoute: typeof AgentRoute
-  NotebookRoute: typeof NotebookRoute
+  ConsultantsRoute: typeof ConsultantsRoute
   NotesRoute: typeof NotesRouteWithChildren
   PrivacyRoute: typeof PrivacyRoute
   SecurityRoute: typeof SecurityRoute
   TalkRoute: typeof TalkRoute
   TermsRoute: typeof TermsRoute
-  TourRoute: typeof TourRoute
-  WorksWithPairRoute: typeof WorksWithPairRoute
-  WorksWithIndexRoute: typeof WorksWithIndexRoute
+  AgentsAdvisorRoute: typeof AgentsAdvisorRoute
+  AgentsAnalystRoute: typeof AgentsAnalystRoute
+  AgentsBuilderRoute: typeof AgentsBuilderRoute
+  AgentsInvestigatorRoute: typeof AgentsInvestigatorRoute
+  AgentsReporterRoute: typeof AgentsReporterRoute
+  AgentsScoutRoute: typeof AgentsScoutRoute
+  IntegrationsClaudeRoute: typeof IntegrationsClaudeRoute
+  IntegrationsDatabasesRoute: typeof IntegrationsDatabasesRoute
+  IntegrationsFilesRoute: typeof IntegrationsFilesRoute
+  IntegrationsHotwaxRoute: typeof IntegrationsHotwaxRoute
+  IntegrationsShopifyRoute: typeof IntegrationsShopifyRoute
+  IntegrationsSlackRoute: typeof IntegrationsSlackRoute
+  NetsuiteAccessRoute: typeof NetsuiteAccessRoute
+  NetsuiteConnectorsRoute: typeof NetsuiteConnectorsRoute
+  NetsuiteGoLiveRoute: typeof NetsuiteGoLiveRoute
+  NetsuiteOrdersRoute: typeof NetsuiteOrdersRoute
+  NetsuiteReturnsRoute: typeof NetsuiteReturnsRoute
+  NetsuiteRulesRoute: typeof NetsuiteRulesRoute
+  ProductAuditRoute: typeof ProductAuditRoute
+  ProductInsightRoute: typeof ProductInsightRoute
+  ProductPulseRoute: typeof ProductPulseRoute
+  ProductRunRoute: typeof ProductRunRoute
+  TourSampleRoute: typeof TourSampleRoute
+  AgentsIndexRoute: typeof AgentsIndexRoute
+  IntegrationsIndexRoute: typeof IntegrationsIndexRoute
+  NetsuiteIndexRoute: typeof NetsuiteIndexRoute
+  ProductIndexRoute: typeof ProductIndexRoute
+  TourIndexRoute: typeof TourIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -224,18 +536,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/agent': {
-      id: '/agent'
-      path: '/agent'
-      fullPath: '/agent'
-      preLoaderRoute: typeof AgentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notebook': {
-      id: '/notebook'
-      path: '/notebook'
-      fullPath: '/notebook'
-      preLoaderRoute: typeof NotebookRouteImport
+    '/consultants': {
+      id: '/consultants'
+      path: '/consultants'
+      fullPath: '/consultants'
+      preLoaderRoute: typeof ConsultantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notes': {
@@ -273,11 +578,151 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tour': {
-      id: '/tour'
-      path: '/tour'
-      fullPath: '/tour'
-      preLoaderRoute: typeof TourRouteImport
+    '/agents/': {
+      id: '/agents/'
+      path: '/agents'
+      fullPath: '/agents/'
+      preLoaderRoute: typeof AgentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/advisor': {
+      id: '/agents/advisor'
+      path: '/agents/advisor'
+      fullPath: '/agents/advisor'
+      preLoaderRoute: typeof AgentsAdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/analyst': {
+      id: '/agents/analyst'
+      path: '/agents/analyst'
+      fullPath: '/agents/analyst'
+      preLoaderRoute: typeof AgentsAnalystRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/builder': {
+      id: '/agents/builder'
+      path: '/agents/builder'
+      fullPath: '/agents/builder'
+      preLoaderRoute: typeof AgentsBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/investigator': {
+      id: '/agents/investigator'
+      path: '/agents/investigator'
+      fullPath: '/agents/investigator'
+      preLoaderRoute: typeof AgentsInvestigatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/reporter': {
+      id: '/agents/reporter'
+      path: '/agents/reporter'
+      fullPath: '/agents/reporter'
+      preLoaderRoute: typeof AgentsReporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/scout': {
+      id: '/agents/scout'
+      path: '/agents/scout'
+      fullPath: '/agents/scout'
+      preLoaderRoute: typeof AgentsScoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/': {
+      id: '/integrations/'
+      path: '/integrations'
+      fullPath: '/integrations/'
+      preLoaderRoute: typeof IntegrationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/claude': {
+      id: '/integrations/claude'
+      path: '/integrations/claude'
+      fullPath: '/integrations/claude'
+      preLoaderRoute: typeof IntegrationsClaudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/databases': {
+      id: '/integrations/databases'
+      path: '/integrations/databases'
+      fullPath: '/integrations/databases'
+      preLoaderRoute: typeof IntegrationsDatabasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/files': {
+      id: '/integrations/files'
+      path: '/integrations/files'
+      fullPath: '/integrations/files'
+      preLoaderRoute: typeof IntegrationsFilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/hotwax': {
+      id: '/integrations/hotwax'
+      path: '/integrations/hotwax'
+      fullPath: '/integrations/hotwax'
+      preLoaderRoute: typeof IntegrationsHotwaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/shopify': {
+      id: '/integrations/shopify'
+      path: '/integrations/shopify'
+      fullPath: '/integrations/shopify'
+      preLoaderRoute: typeof IntegrationsShopifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations/slack': {
+      id: '/integrations/slack'
+      path: '/integrations/slack'
+      fullPath: '/integrations/slack'
+      preLoaderRoute: typeof IntegrationsSlackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/': {
+      id: '/netsuite/'
+      path: '/netsuite'
+      fullPath: '/netsuite/'
+      preLoaderRoute: typeof NetsuiteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/access': {
+      id: '/netsuite/access'
+      path: '/netsuite/access'
+      fullPath: '/netsuite/access'
+      preLoaderRoute: typeof NetsuiteAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/connectors': {
+      id: '/netsuite/connectors'
+      path: '/netsuite/connectors'
+      fullPath: '/netsuite/connectors'
+      preLoaderRoute: typeof NetsuiteConnectorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/go-live': {
+      id: '/netsuite/go-live'
+      path: '/netsuite/go-live'
+      fullPath: '/netsuite/go-live'
+      preLoaderRoute: typeof NetsuiteGoLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/orders': {
+      id: '/netsuite/orders'
+      path: '/netsuite/orders'
+      fullPath: '/netsuite/orders'
+      preLoaderRoute: typeof NetsuiteOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/returns': {
+      id: '/netsuite/returns'
+      path: '/netsuite/returns'
+      fullPath: '/netsuite/returns'
+      preLoaderRoute: typeof NetsuiteReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/netsuite/rules': {
+      id: '/netsuite/rules'
+      path: '/netsuite/rules'
+      fullPath: '/netsuite/rules'
+      preLoaderRoute: typeof NetsuiteRulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notes/': {
@@ -294,18 +739,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotesSlugRouteImport
       parentRoute: typeof NotesRoute
     }
-    '/works-with/': {
-      id: '/works-with/'
-      path: '/works-with'
-      fullPath: '/works-with/'
-      preLoaderRoute: typeof WorksWithIndexRouteImport
+    '/product/': {
+      id: '/product/'
+      path: '/product'
+      fullPath: '/product/'
+      preLoaderRoute: typeof ProductIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/works-with/$pair': {
-      id: '/works-with/$pair'
-      path: '/works-with/$pair'
-      fullPath: '/works-with/$pair'
-      preLoaderRoute: typeof WorksWithPairRouteImport
+    '/product/audit': {
+      id: '/product/audit'
+      path: '/product/audit'
+      fullPath: '/product/audit'
+      preLoaderRoute: typeof ProductAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/insight': {
+      id: '/product/insight'
+      path: '/product/insight'
+      fullPath: '/product/insight'
+      preLoaderRoute: typeof ProductInsightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/pulse': {
+      id: '/product/pulse'
+      path: '/product/pulse'
+      fullPath: '/product/pulse'
+      preLoaderRoute: typeof ProductPulseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/run': {
+      id: '/product/run'
+      path: '/product/run'
+      fullPath: '/product/run'
+      preLoaderRoute: typeof ProductRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour/': {
+      id: '/tour/'
+      path: '/tour'
+      fullPath: '/tour/'
+      preLoaderRoute: typeof TourIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour/sample': {
+      id: '/tour/sample'
+      path: '/tour/sample'
+      fullPath: '/tour/sample'
+      preLoaderRoute: typeof TourSampleRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -326,16 +806,40 @@ const NotesRouteWithChildren = NotesRoute._addFileChildren(NotesRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AgentRoute: AgentRoute,
-  NotebookRoute: NotebookRoute,
+  ConsultantsRoute: ConsultantsRoute,
   NotesRoute: NotesRouteWithChildren,
   PrivacyRoute: PrivacyRoute,
   SecurityRoute: SecurityRoute,
   TalkRoute: TalkRoute,
   TermsRoute: TermsRoute,
-  TourRoute: TourRoute,
-  WorksWithPairRoute: WorksWithPairRoute,
-  WorksWithIndexRoute: WorksWithIndexRoute,
+  AgentsAdvisorRoute: AgentsAdvisorRoute,
+  AgentsAnalystRoute: AgentsAnalystRoute,
+  AgentsBuilderRoute: AgentsBuilderRoute,
+  AgentsInvestigatorRoute: AgentsInvestigatorRoute,
+  AgentsReporterRoute: AgentsReporterRoute,
+  AgentsScoutRoute: AgentsScoutRoute,
+  IntegrationsClaudeRoute: IntegrationsClaudeRoute,
+  IntegrationsDatabasesRoute: IntegrationsDatabasesRoute,
+  IntegrationsFilesRoute: IntegrationsFilesRoute,
+  IntegrationsHotwaxRoute: IntegrationsHotwaxRoute,
+  IntegrationsShopifyRoute: IntegrationsShopifyRoute,
+  IntegrationsSlackRoute: IntegrationsSlackRoute,
+  NetsuiteAccessRoute: NetsuiteAccessRoute,
+  NetsuiteConnectorsRoute: NetsuiteConnectorsRoute,
+  NetsuiteGoLiveRoute: NetsuiteGoLiveRoute,
+  NetsuiteOrdersRoute: NetsuiteOrdersRoute,
+  NetsuiteReturnsRoute: NetsuiteReturnsRoute,
+  NetsuiteRulesRoute: NetsuiteRulesRoute,
+  ProductAuditRoute: ProductAuditRoute,
+  ProductInsightRoute: ProductInsightRoute,
+  ProductPulseRoute: ProductPulseRoute,
+  ProductRunRoute: ProductRunRoute,
+  TourSampleRoute: TourSampleRoute,
+  AgentsIndexRoute: AgentsIndexRoute,
+  IntegrationsIndexRoute: IntegrationsIndexRoute,
+  NetsuiteIndexRoute: NetsuiteIndexRoute,
+  ProductIndexRoute: ProductIndexRoute,
+  TourIndexRoute: TourIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

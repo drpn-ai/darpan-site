@@ -1,12 +1,53 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { List, X } from '@phosphor-icons/react'
-import { NAV_ITEMS, WALKTHROUGH_HREF } from '@/data/site'
+import { MORE, pagesOf, SECTIONS, type SitePage } from '@/data/nav'
+import { WALKTHROUGH_HREF } from '@/data/site'
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export function MobileMenu() {
+// A section's name opens its page; the button beside it unfolds the pages under
+// it, two by two as in the header's menus. The section you are in starts unfolded.
+function Section({ page, here, close }: { page: SitePage; here: boolean; close: () => void }) {
+  const [open, setOpen] = useState(here)
+  const id = `phone-menu-${page.label.toLowerCase()}`
+  return (
+    <div>
+      <div className="vl-phone-top">
+        <a href={page.href} className="mobile-menu-link" onClick={close}>
+          {page.label}
+        </a>
+        {page.columns ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            aria-label={`${page.label} pages`}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg viewBox="0 0 10 6" width="14" height="9" aria-hidden>
+              <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          </button>
+        ) : null}
+      </div>
+      {page.columns ? (
+        <ul id={id} hidden={!open}>
+          {pagesOf(page).map((child) => (
+            <li key={child.href}>
+              <a href={child.href} onClick={close}>
+                {child.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
+export function MobileMenu({ current }: { current?: SitePage }) {
   const [open, setOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -69,7 +110,7 @@ export function MobileMenu() {
         type="button"
         className="mobile-menu-trigger"
         aria-expanded={open}
-        aria-controls="mobile-menu"
+        aria-controls={open ? 'mobile-menu' : undefined}
         aria-label={open ? 'Close navigation' : 'Open navigation'}
         onClick={() => setOpen((v) => !v)}
       >
@@ -91,16 +132,11 @@ export function MobileMenu() {
               aria-label="Site navigation"
             >
               <nav className="mobile-menu-nav" aria-label="Sections">
-                {NAV_ITEMS.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    className="mobile-menu-link"
-                    onClick={() => setOpen(false)}
-                  >
-                    {label}
-                  </a>
-                ))}
+                <div className="vl-phone-menu">
+                  {[...SECTIONS, ...MORE].map((page) => (
+                    <Section key={page.href} page={page} here={page === current} close={() => setOpen(false)} />
+                  ))}
+                </div>
                 <a
                   href={WALKTHROUGH_HREF}
                   className="mobile-menu-cta"

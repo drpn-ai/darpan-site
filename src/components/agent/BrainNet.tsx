@@ -1,21 +1,25 @@
-// The brain as a living network: the systems a company runs feed in on the
-// left, become facts, facts become causes, and causes answer the checks on the
-// right. Light travels the routes continuously (SVG animateMotion, so it runs
+// The audit's brain as a living network: the systems a company runs feed in on
+// the left, become facts, facts become causes, and causes answer the seven rules
+// on the right. Light travels the routes continuously (SVG animateMotion, so it runs
 // without JS); one route ends on an orange cause, a break being found. Edges
 // draw themselves in when the picture scrolls into view. Reduced motion: the
 // network shows still, with no pulses.
 
 type Node = { x: number; y: number }
 
-const INPUTS = ['Storefront', 'Order system', 'ERP', 'Payments', 'Warehouse']
-const CHECKS = [
-  'Every exchange ships',
+const INPUTS = ['Shopify', 'HotWax', 'NetSuite', 'Databases', 'Files']
+// The invented day's seven rules (data/eighth-house.ts), in a few words each.
+const RULES = [
+  'Totals line up',
+  'Store sales arrive',
+  'Orders are paid',
+  'Shipments are billed',
+  'Engravings are whole',
   'Refunds are booked',
-  'Store sales are billed',
-  'Nothing left open',
+  'Exchanges are booked',
 ]
 
-const X = { in: 150, fact: 268, cause: 386, check: 504 }
+const X = { in: 118, fact: 238, cause: 358, rule: 478 }
 
 const column = (x: number, count: number, top: number, bottom: number) =>
   Array.from({ length: count }, (_, i) => ({
@@ -26,7 +30,7 @@ const column = (x: number, count: number, top: number, bottom: number) =>
 const inputs = column(X.in, INPUTS.length, 110, 430)
 const facts = column(X.fact, 7, 78, 462)
 const causes = column(X.cause, 6, 100, 440)
-const checks = column(X.check, CHECKS.length, 150, 390)
+const rules = column(X.rule, RULES.length, 78, 462)
 
 // Fixed wiring, so the picture is the same on the server and in the browser.
 const IN_FACT = [
@@ -63,16 +67,21 @@ const FACT_CAUSE = [
   [6, 5],
   [6, 3],
 ] as const
-const CAUSE_CHECK = [
+const CAUSE_RULE = [
   [0, 0],
+  [0, 1],
   [1, 0],
-  [1, 1],
+  [1, 2],
   [2, 1],
+  [2, 3],
   [3, 2],
-  [3, 1],
-  [4, 2],
-  [4, 3],
-  [5, 3],
+  [3, 3],
+  [3, 4],
+  [4, 4],
+  [4, 5],
+  [4, 6],
+  [5, 5],
+  [5, 6],
 ] as const
 
 // The cause that lights orange: a break found this morning.
@@ -87,39 +96,39 @@ const route = (i: number, f: number, c: number, k?: number) => {
     curve(facts[f], causes[c]).replace(/^M[^C]+/, ''),
   ]
   if (k !== undefined)
-    parts.push(curve(causes[c], checks[k]).replace(/^M[^C]+/, ''))
+    parts.push(curve(causes[c], rules[k]).replace(/^M[^C]+/, ''))
   return parts.join(' ')
 }
 
-// Routes the light travels: input -> fact -> cause (-> check).
+// Routes the light travels: input -> fact -> cause (-> rule).
 const ROUTES: ReadonlyArray<{
   d: string
   tone: 'ok' | 'break'
   delay: number
 }> = [
   { d: route(0, 0, 0, 0), tone: 'ok', delay: 0 },
-  { d: route(1, 2, 1, 1), tone: 'ok', delay: 0.6 },
-  { d: route(2, 5, 4, 3), tone: 'ok', delay: 1.2 },
-  { d: route(3, 4, 4, 2), tone: 'ok', delay: 1.8 },
-  { d: route(4, 6, 5, 3), tone: 'ok', delay: 2.4 },
+  { d: route(1, 2, 1, 2), tone: 'ok', delay: 0.6 },
+  { d: route(2, 5, 4, 4), tone: 'ok', delay: 1.2 },
+  { d: route(3, 4, 4, 5), tone: 'ok', delay: 1.8 },
+  { d: route(4, 6, 5, 6), tone: 'ok', delay: 2.4 },
   { d: route(2, 3, BREAK_CAUSE), tone: 'break', delay: 0.9 },
-  { d: route(1, 1, 0, 0), tone: 'ok', delay: 3.0 },
-  { d: route(0, 3, 2, 1), tone: 'ok', delay: 3.6 },
+  { d: route(1, 1, 0, 1), tone: 'ok', delay: 3.0 },
+  { d: route(0, 3, 2, 3), tone: 'ok', delay: 3.6 },
   { d: route(3, 3, BREAK_CAUSE), tone: 'break', delay: 2.7 },
-  { d: route(4, 5, 5, 3), tone: 'ok', delay: 4.2 },
+  { d: route(4, 5, 5, 5), tone: 'ok', delay: 4.2 },
 ]
 
 export function BrainNet() {
   return (
     <div className="vl-net" data-reveal>
       <svg
-        viewBox="0 0 680 520"
+        viewBox="0 0 692 520"
         role="img"
-        aria-label="Darpan's brain as a network: the storefront, order system, ERP, payments and warehouse feed facts, facts feed causes, and causes answer checks such as every exchange ships. Light travels through it; one cause glows orange where a break is found."
+        aria-label="The audit’s brain: Shopify, HotWax, NetSuite, databases and files feed facts, facts feed causes, and causes answer seven rules, such as refunds are booked. One cause is lit orange, where a break was found."
       >
         <g className="vl-net-titles">
           <text x={X.in} y="36">
-            Reads
+            Systems
           </text>
           <text x={X.fact} y="36">
             Facts
@@ -127,8 +136,8 @@ export function BrainNet() {
           <text x={X.cause} y="36">
             Causes
           </text>
-          <text x={X.check} y="36">
-            Checks
+          <text x={X.rule} y="36">
+            Rules
           </text>
         </g>
 
@@ -147,10 +156,10 @@ export function BrainNet() {
               pathLength={100}
             />
           ))}
-          {CAUSE_CHECK.map(([a, b]) => (
+          {CAUSE_RULE.map(([a, b]) => (
             <path
               key={`cc${a}-${b}`}
-              d={curve(causes[a], checks[b])}
+              d={curve(causes[a], rules[b])}
               pathLength={100}
             />
           ))}
@@ -184,7 +193,7 @@ export function BrainNet() {
           {inputs.map((n, i) => (
             <g key={`in${i}`}>
               <circle cx={n.x} cy={n.y} r="9" className="vl-net-node is-in" />
-              <text x={n.x - 18} y={n.y + 4} className="vl-net-label is-left">
+              <text x={n.x - 18} y={n.y} dy="0.35em" className="vl-net-label is-left">
                 {INPUTS[i]}
               </text>
             </g>
@@ -213,20 +222,12 @@ export function BrainNet() {
               />
             </g>
           ))}
-          {checks.map((n, i) => (
-            <g key={`k${i}`}>
-              <circle
-                cx={n.x}
-                cy={n.y}
-                r="10"
-                className="vl-net-node is-check"
-              />
-              <path
-                d={`M${n.x - 4} ${n.y} l3 3 l5 -6`}
-                className="vl-net-tick"
-              />
-              <text x={n.x + 20} y={n.y + 4} className="vl-net-label">
-                {CHECKS[i]}
+          {rules.map((n, i) => (
+            <g key={RULES[i]}>
+              <circle cx={n.x} cy={n.y} r="10" className="vl-net-node is-rule" />
+              <path d={`M${n.x - 4} ${n.y} l3 3 l5 -6`} className="vl-net-tick" />
+              <text x={n.x + 20} y={n.y} dy="0.35em" className="vl-net-label">
+                {RULES[i]}
               </text>
             </g>
           ))}

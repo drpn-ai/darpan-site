@@ -25,7 +25,7 @@ export function NightsCollage({
     <Collage
       visualRef={visualRef}
       settled={settled}
-      label="Before: a refunds sheet full of missing credit memos, messages at midnight about the board numbers and the same backorders, and a note asking whether to write off $40,000. After: one morning list with owners, the close done by mid-morning, nothing to write off."
+      label="Before: a refunds sheet full of missing credit memos, messages at midnight about the board numbers and weeks-old backorders, and a note asking whether to write off $40,000. After: one morning list with owners, the close done by mid-morning, nothing to write off."
       before={
         <>
           <svg
@@ -62,20 +62,20 @@ export function NightsCollage({
           <Msg
             style={at(302, 44, 236, 2)}
             initial="F"
-            who="Finance · 11:52 PM"
+            who="Finance · 11:52 pm"
             text="Are the numbers ready for the board?"
           />
           <Msg
             style={at(284, 156, 236, -1.5)}
             initial="R"
-            who="Retail ops · 1:37 AM"
-            text="Same backorders as last month. Patch them again?"
+            who="Retail ops · 1:37 am"
+            text="These backorders go back weeks. Patch them by hand?"
           />
           <div
             className="vl-col-item vl-col-chip is-night"
             style={at(34, 352, undefined, -4)}
           >
-            2:14 AM · night 3
+            2:14 am · night 3
           </div>
           <div className="vl-col-item vl-col-note" style={at(252, 296, 176, 4)}>
             write off the last $40,000?
@@ -94,19 +94,19 @@ export function NightsCollage({
           </svg>
           <ListCard
             style={at(20, 60, 356)}
-            title="This morning · 06:00"
+            title="This morning, 6:00 am"
             summary="2 open · 1 closed"
             rows={[
               {
                 text: 'Refund has no credit memo',
-                meta: 'owner: finance',
-                badge: 'day 1',
+                meta: 'for finance',
+                badge: 'new today',
                 open: true,
               },
               {
                 text: 'Order on backorder, stock short',
-                meta: 'owner: retail ops',
-                badge: 'day 1',
+                meta: 'for ops',
+                badge: 'new today',
                 open: true,
               },
               {
@@ -120,7 +120,7 @@ export function NightsCollage({
           <Msg
             style={at(368, 116, 182)}
             initial="F"
-            who="Finance · 10:05 AM"
+            who="Finance · 10:05 am"
             text="Close is done. Board numbers are in."
           />
           <div

@@ -51,7 +51,7 @@ export function ReviewCollage() {
         ]}
       />
       <div className="vl-col-item vl-col-chip is-day" style={at(24, 414)}>
-        Close day 1 · done by 11:40 AM
+        Close day 1 · done by 11:40 am
       </div>
       <div
         className="vl-col-item vl-col-note is-calm"

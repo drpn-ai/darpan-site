@@ -9,7 +9,7 @@ const statements = [
   },
   {
     k: 'Healthcare',
-    s: 'Every procedure tomorrow has an approved authorization.',
+    s: 'Every procedure has an approved authorization.',
   },
   { k: 'Utilities', s: 'Every meter that reported a reading gets a bill.' },
 ] as const
@@ -24,7 +24,12 @@ export function Breadth() {
             Anywhere two systems have to line up.
           </h2>
           <p className="vl-lede">
-            Every check is one sentence your team would say out loud.
+            Every rule is something your team would say out loud.
+          </p>
+          <p className="vl-band-link">
+            <a className="vl-textlink" href="/integrations/databases">
+              How a database connects <span aria-hidden>&rarr;</span>
+            </a>
           </p>
         </div>
         <ul className="vl-split-visual vl-sentences">

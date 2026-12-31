@@ -201,7 +201,7 @@ function buildJsonLd(article: Article, entry: WritingEntry | undefined) {
       publisher: { '@id': ORG_ID },
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': APP_ID },
-      image: `${SITE_URL}/og-card-v2.png`,
+      image: `${SITE_URL}/og-card-v3.png`,
       articleSection: entry?.category ?? 'Reconciliation',
       keywords: article.keywords.join(', '),
     },

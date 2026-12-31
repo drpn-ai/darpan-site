@@ -6,7 +6,7 @@ import { Byline } from '@/components/Byline'
 import { PageClose } from '@/components/PageClose'
 import { VlPage } from '@/components/VlChrome'
 import { JsonLd } from '@/components/JsonLd'
-import { SITE_URL, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
+import { pageGraph, pageHead, SITE_URL } from '@/data/site'
 
 // Only surface entries whose article body actually exists — an entry listed
 // ahead of its content stays hidden until it's written.
@@ -16,7 +16,7 @@ const publishedEntries = writingEntries.filter((entry) =>
 
 const TITLE = 'Notes — Darpan'
 const DESCRIPTION =
-  'Working notes on where systems drift between each other, and what to do about it.'
+  'Working notes on where systems drift apart, and what to do about it.'
 
 export const Route = createFileRoute('/notes/')({
   component: WritingIndexPage,
@@ -40,7 +40,7 @@ function WritingIndexPage() {
     : publishedEntries
   const [featured, ...rest] = shown
   const pillar = (category: string) =>
-    ({ '--pillar': pillarColor[category] ?? '#8a867a' }) as React.CSSProperties
+    ({ '--pillar': pillarColor[category] ?? 'var(--ink-3)' }) as React.CSSProperties
   return (
     <VlPage>
       <section
@@ -55,8 +55,8 @@ function WritingIndexPage() {
             </h1>
             <p className="vl-lede">
               Working notes on reconciliation: matching data across the systems
-              that never quite line up, and proving what&rsquo;s left over. For
-              operators and finance both.
+              that never quite line up, and explaining what&rsquo;s left over. For
+              operators and finance alike.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ function WritingIndexPage() {
                 <span className="tag">Latest · {featured.category}</span>
                 <h2>{featured.title}</h2>
                 <p>{summary(featured.slug)}</p>
-                <Byline date={featured.date} />
+                <Byline date={featured.date} inLink />
               </a>
             ) : null}
             <div
@@ -131,8 +131,7 @@ function WritingIndexPage() {
       />
       <JsonLd
         graph={[
-          webPageNode('/notes', TITLE, DESCRIPTION, 'CollectionPage'),
-          breadcrumbNode([['Notes', '/notes']]),
+          ...pageGraph('/notes', TITLE, DESCRIPTION, 'CollectionPage'),
           {
             '@type': 'ItemList',
             itemListElement: publishedEntries.map((e, i) => ({

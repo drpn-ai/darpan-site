@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { sentences } from '@/components/sub/keep'
 import { WALKTHROUGH_HREF } from '@/data/site'
 
 // The one way every page ends: a soft green band, a headline about Darpan, the
@@ -18,7 +19,7 @@ export function PageClose({
   return (
     <section className="vl-close" id={id} aria-labelledby={headingId}>
       <div className="vl-wrap">
-        <h2 id={headingId}>{title}</h2>
+        <h2 id={headingId}>{typeof title === 'string' ? sentences(title) : title}</h2>
         {children}
         <div className="vl-hero-cta">
           <a className="vl-close-cta" href={WALKTHROUGH_HREF}>

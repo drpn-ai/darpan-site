@@ -35,7 +35,6 @@ const notePages = writingEntries.filter((e) => ARTICLES.includes(`'${e.slug}'`) 
   const path = `/notes/${e.slug}`
   return lastmod ? { path, sitemap: { lastmod } } : { path }
 })
-const PAIR_SOURCES = ['src/data/works-with.ts', 'src/routes/works-with/$pair.tsx']
 
 const config = defineConfig({
   plugins: [
@@ -70,21 +69,29 @@ const config = defineConfig({
         page('/notes', 'src/routes/notes/index.tsx', 'src/data/writing-entries.ts'),
         page('/terms', 'src/routes/terms.tsx'),
         page('/security', 'src/routes/security.tsx', 'src/components/security'),
-        page('/works-with', 'src/routes/works-with/index.tsx', 'src/data/works-with.ts'),
-        page('/works-with/shopify-netsuite', ...PAIR_SOURCES),
-        page('/works-with/hotwax-netsuite', ...PAIR_SOURCES),
-        page('/works-with/shopify-hotwax', ...PAIR_SOURCES),
-        page('/works-with/databases-and-files', ...PAIR_SOURCES),
-        page('/tour', 'src/routes/tour.tsx', 'src/components/TourPlayer.tsx', 'public/video'),
-        page('/agent', 'src/routes/agent.tsx', 'src/components/agent'),
+        page('/product', 'src/routes/product/index.tsx'),
+        ...['audit', 'run', 'pulse', 'insight'].map((n) => page(`/product/${n}`, `src/routes/product/${n}.tsx`)),
+        page('/agents', 'src/routes/agents/index.tsx', 'src/components/agent'),
+        ...['builder', 'scout', 'investigator', 'advisor', 'reporter', 'analyst'].map((n) =>
+          page(`/agents/${n}`, `src/routes/agents/${n}.tsx`),
+        ),
+        page('/integrations', 'src/routes/integrations/index.tsx', 'src/data/works-with.ts'),
+        page('/netsuite', 'src/routes/netsuite/index.tsx'),
+        ...['orders', 'returns', 'rules', 'connectors', 'access', 'go-live'].map((n) =>
+          page(`/netsuite/${n}`, `src/routes/netsuite/${n}.tsx`),
+        ),
+        ...['shopify', 'hotwax', 'databases', 'files', 'slack', 'claude'].map((n) =>
+          page(`/integrations/${n}`, `src/routes/integrations/${n}.tsx`),
+        ),
+        page('/consultants', 'src/routes/consultants.tsx'),
+        page('/tour', 'src/routes/tour/index.tsx', 'src/components/TourPlayer.tsx', 'public/video'),
+        page('/tour/sample', 'src/routes/tour/sample.tsx', 'src/components/sample', 'src/data/eighth-house.ts'),
         page('/about', 'src/routes/about.tsx', 'src/components/about'),
         page('/privacy', 'src/routes/privacy.tsx'),
         page('/talk', 'src/routes/talk.tsx', 'src/components/TalkForm.tsx'),
         ...notePages,
-        // A design comparison kept live but out of search (noindex, canonical /).
-        { path: '/notebook', sitemap: { exclude: true } },
         // Crawled duplicates and raw downloads: still emitted, kept out of sitemap.xml.
-        ...['/notes/', '/works-with/', ...[
+        ...['/notes/', '/tour/', '/integrations/', '/netsuite/', '/product/', '/agents/', ...[
           'spreadsheet-to-system-migration-checklist.md',
           'reconciliation-prompt-pack.md',
           'reconciliation-master-sheet.csv',

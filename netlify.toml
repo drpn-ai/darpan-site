@@ -126,3 +126,46 @@
   to = "/"
   status = 301
   force = true
+
+# The new site tree (2026-12): the agent page became a section, "Works with" became
+# Integrations, and the pages about two systems moved to the system they are about.
+[[redirects]]
+  from = "/agent"
+  to = "/agents"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/works-with"
+  to = "/integrations"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/works-with/shopify-netsuite"
+  to = "/netsuite/rules"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/works-with/hotwax-netsuite"
+  to = "/integrations/hotwax"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/works-with/shopify-hotwax"
+  to = "/integrations/hotwax"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/works-with/databases-and-files"
+  to = "/integrations/databases"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/notebook"
+  to = "/product"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/video/darpan-demo-poster.jpg"
+  to = "/video/darpan-demo-wide.jpg"
+  status = 301
+  force = true

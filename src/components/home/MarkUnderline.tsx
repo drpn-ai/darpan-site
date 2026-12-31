@@ -1,6 +1,6 @@
 // Hand-drawn underline that draws itself under the brand phrase "lining up".
 // Inline SVG using the same stroke-dashoffset technique as the notebook doodles
-// (NotebookDoodle); the draw-in is triggered in CSS (.vl-underline-path), so
+// in the old design; the draw-in is triggered in CSS (.vl-underline-path), so
 // this stays a dumb, SSR-safe marker that renders fully drawn without JS.
 export function MarkUnderline() {
   return (

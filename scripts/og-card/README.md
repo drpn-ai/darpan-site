@@ -1,6 +1,6 @@
 # Link-preview card
 
-`og-card.html` is the source of `public/og-card-v2.png`, the `og:image` / `twitter:image` that
+`og-card.html` is the source of `public/og-card-v3.png`, the `og:image` / `twitter:image` that
 LinkedIn, Slack and X show for drpn.ai links. It is 1200×630 and rendered at 2× (2400×1260, full
 RGB). Render at 2× and never palette-quantise it: LinkedIn shows the card on high-DPI screens, and a
 1× or 256-colour PNG goes soft there.

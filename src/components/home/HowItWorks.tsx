@@ -1,21 +1,31 @@
+import { Linked } from '@/components/sub/Sections'
+
 const steps = [
   {
-    k: 'Tell it',
-    p: 'Describe how your business should run, in your own words, the way you’d explain it to a new hire.',
+    k: 'Say it in your own words',
+    p: 'Describe how your business should run, the way you’d explain it to a new hire.',
+    links: [],
   },
   {
-    k: 'Darpan writes the checks',
-    p: 'Darpan’s agent turns what you told it into checks. It also adds the rules you didn’t think to say, like “a piece is returned or claimed under warranty, never both.”',
+    k: 'Builder writes the checks',
+    p: 'Builder is one of Darpan’s agents. It drafts each check and adds rules that are easy to miss. You approve them.',
+    links: [['Builder', '/agents/builder']],
   },
   {
-    k: 'Check it every day',
-    p: 'Every day, it finds each order, return and refund in every system, even where each one has a different id.',
+    k: 'Darpan looks every day',
+    p: 'Each morning, Darpan looks for every order, return and refund in each system, even when their IDs differ.',
+    links: [['in each system', '/integrations']],
   },
   {
-    k: 'Fix it for good',
-    p: 'Each break comes with its owner and, often, its cause, so it gets fixed at the source and stays listed until it is.',
+    k: 'Your team fixes what broke',
+    p: 'Investigator, another agent, suggests the cause. A break stays on the list until your team has fixed it.',
+    links: [['Investigator', '/agents/investigator']],
   },
-] as const
+] as const satisfies readonly {
+  k: string
+  p: string
+  links: readonly (readonly [string, string])[]
+}[]
 
 export function HowItWorks() {
   return (
@@ -24,17 +34,24 @@ export function HowItWorks() {
         <div className="vl-sec-head" data-reveal>
           <span className="vl-kicker is-agree">How it works</span>
           <h2 className="vl-h2" id="vl-how-heading">
-            Your business story, as checks.
+            From your words to a daily check.
           </h2>
         </div>
         <div className="vl-caps is-four">
           {steps.map((s) => (
             <div className="vl-cap" key={s.k} data-reveal>
               <div className="k">{s.k}</div>
-              <p>{s.p}</p>
+              <p>
+                <Linked text={s.p} links={s.links} />
+              </p>
             </div>
           ))}
         </div>
+        <p className="vl-band-link" data-reveal>
+          <a className="vl-textlink" href="/product/audit">
+            See a morning list <span aria-hidden>&rarr;</span>
+          </a>
+        </p>
       </div>
     </section>
   )

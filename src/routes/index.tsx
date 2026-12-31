@@ -1,7 +1,7 @@
 import { useReveal } from '@/components/useReveal'
 import { createFileRoute } from '@tanstack/react-router'
 import { VlHeader, VlFooter } from '@/components/VlChrome'
-import { Hero } from '@/components/home/Hero'
+import { Doors, Hero } from '@/components/home/Hero'
 import { Gap } from '@/components/home/Gap'
 import { FromProduction } from '@/components/home/FromProduction'
 import { WhyBand } from '@/components/home/WhyBand'
@@ -17,11 +17,11 @@ import { pageHead } from '@/data/site'
 // Search and answer engines. The category noun ("order reconciliation") lives
 // here and in the subhead's first sentence; page copy keeps ops words.
 // TITLE: keyword first, brand last, 60 characters.
-// DESCRIPTION: the snippet, 160 characters.
+// DESCRIPTION: the snippet, 155 characters at most.
 // DEFINITION: one quotable "Darpan is…" sentence for answer engines (JSON-LD).
 const TITLE = 'Daily order reconciliation for Shopify, OMS and ERP | Darpan'
 const DESCRIPTION =
-  'Daily order reconciliation for ops teams. Every day, Darpan lists orders, returns and refunds that missed Shopify, your OMS or NetSuite, and who fixes each.'
+  'Daily order reconciliation for ops teams. Darpan lists the orders, returns and refunds that missed Shopify, your OMS or NetSuite, and who fixes each.'
 const DEFINITION =
   'Darpan is daily order reconciliation software for ecommerce and retail operations teams. Every day it checks that each order, return and refund reached every system it was meant to (Shopify, an order management system such as HotWax, NetSuite and your databases) and lists each one that didn’t, with the team that owns the fix.'
 
@@ -65,7 +65,7 @@ const JSON_LD = JSON.stringify({
       description: DESCRIPTION,
       isPartOf: { '@id': 'https://drpn.ai/#website' },
       about: { '@id': 'https://drpn.ai/#app' },
-      primaryImageOfPage: 'https://drpn.ai/og-card-v2.png',
+      primaryImageOfPage: 'https://drpn.ai/og-card-v3.png',
     },
     {
       '@type': 'SoftwareApplication',
@@ -83,10 +83,10 @@ const JSON_LD = JSON.stringify({
       featureList: [
         'Checks every day that each order, return and refund reached Shopify, your order management system (such as HotWax), NetSuite and your databases',
         'Lists each one that missed a system, with its evidence, the team that owns the fix and, where it can name one, the cause',
-        'Checks written in plain words; Darpan’s agent turns them into checks and your team approves each one',
-        'Read-only: never changes an order, a return or a row',
+        'Checks written in plain words; Builder, one of Darpan’s agents, turns them into checks and your team approves each one',
+        'Read-only: never changes an order, a return or a refund',
         'Setup in about a day; the first list arrives the next morning',
-        'Works from Claude, ChatGPT, Gemini and any MCP client through the Darpan CLI',
+        'Works from Claude Code, Codex, Gemini CLI, Cursor and any MCP client through the Darpan CLI',
       ],
       keywords:
         'order reconciliation, Shopify NetSuite reconciliation, OMS ERP reconciliation, order sync monitoring, returns and refunds reconciliation, ecommerce operations',
@@ -118,6 +118,7 @@ function Home() {
       <div className="vl-wrap">
         <Hero />
       </div>
+      <Doors />
       <Gap />
       <WhyBand />
       <FromProduction />

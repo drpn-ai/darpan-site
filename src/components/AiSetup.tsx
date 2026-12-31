@@ -1,6 +1,6 @@
-// "And with your AI" on the Works with page: pick an assistant and the
-// terminal shows how to add Darpan to it; every command copies. Claude is
-// chosen first, so the prerendered page reads the same before JS loads.
+// Pick an assistant and the terminal shows how to add Darpan to it; every
+// command copies. Claude Code is chosen first, so the prerendered page reads the
+// same before JS loads.
 import { useState } from 'react'
 import { AI_CLIENTS, AI_SETUP } from '@/data/works-with'
 
@@ -40,40 +40,32 @@ function CopyLine({ prompt, text }: { prompt: string; text: string }) {
 }
 
 export function AiSetup() {
-  const [client, setClient] = useState<Client>('Claude')
+  const [client, setClient] = useState<Client>('Claude Code')
   const setup = AI_SETUP[client]
   return (
     <>
-      <div>
-        <h2 className="vl-ww-h is-first">And with your AI</h2>
-        <p className="vl-ai-lede">
-          Sign in once with the Darpan CLI, and the assistant your team uses
-          every day can open findings, look up an order and start a run, as you
-          and within your permissions.
-        </p>
-        <ul className="vl-chips is-pick" aria-label="Your assistant">
-          {AI_CLIENTS.map((name) => (
-            <li key={name}>
-              <button
-                type="button"
-                aria-pressed={name === client}
-                onClick={() => setClient(name)}
-              >
-                {name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul className="vl-chips is-pick" aria-label="Your assistant">
+        {AI_CLIENTS.map((name) => (
+          <li key={name}>
+            <button
+              type="button"
+              aria-pressed={name === client}
+              onClick={() => setClient(name)}
+            >
+              {name}
+            </button>
+          </li>
+        ))}
+      </ul>
       <div className="vl-term" aria-label={`Adding Darpan to ${client}`}>
         <span className="vl-term-dots" aria-hidden />
         <code aria-live="polite">
           <CopyLine prompt="$" text="darpan login" />
           <CopyLine key={client} prompt={setup.prompt} text={setup.line} />
           <span className="vl-term-line is-q">
-            <span>
+            <span className="vl-term-cmd">
               <span className="is-ask">&gt;</span>
-              {' Which refunds from yesterday\n  never reached NetSuite?'}
+              {' Which of yesterday’s refunds aren’t in NetSuite?'}
             </span>
           </span>
         </code>

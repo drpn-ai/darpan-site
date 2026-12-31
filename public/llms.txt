@@ -1,31 +1,67 @@
 # Darpan
 
-> Darpan is daily order reconciliation software for ecommerce and retail operations teams. Every day it checks that each order, return and refund reached every system it was meant to (Shopify, an order management system such as HotWax, NetSuite and your databases) and lists each one that didn't, with the team that owns the fix.
+> Darpan is daily order reconciliation software for ecommerce and retail operations teams. Every morning it checks that each order, return and refund reached every system it was meant to (Shopify, an order management system such as HotWax, NetSuite and your databases) and lists each one that didn't, with its cause and the team that fixes it.
 
-Darpan is for operations teams running a storefront, an order management system and an ERP. You describe how your business should run in plain words; Darpan's agent turns that into checks people and machines can both read, and your team approves each one. Every day Darpan reads each system (read-only), runs the checks, and lists each break with its evidence, its owner and, where it can name one, its cause. A break stays listed until a later check sees it fixed. Setup takes about a day. Darpan runs on Amazon Web Services in the United States.
+Darpan is for brands that sell on Shopify and keep their books in NetSuite, and for the consultants who look after NetSuite for them. You say how your business should run in plain words, Builder, one of Darpan's agents, turns each rule into a check, and your team approves it. Every morning Darpan reads each system, runs the checks, and lists each break: what is wrong, what to do, and which team it belongs to. A break stays on the list until a later check sees it fixed. Setup takes about a day, and Darpan runs on Amazon Web Services in the United States.
 
 ## Common questions
 
-- What is Darpan? Daily order reconciliation for ops teams. Darpan checks every day that orders, returns and refunds reached Shopify, the order management system and NetSuite, and lists each one that missed a system with the team that owns the fix.
-- Who is it for? Operations teams at retailers and brands running Shopify (often with Shopify POS in stores), an order management system such as HotWax, and an ERP such as NetSuite.
-- What does it catch? Orders that never reached NetSuite, store returns credited at the counter but never received back, cancelled orders that still shipped or were still charged, refunds the ERP never saw, and orders fulfilled in one system but still open in another.
-- How is it different from an integration or iPaaS? An integration moves the record and reports that the hand-off worked. Darpan checks the result the next morning, in every system, and names who fixes each miss.
+- What is Darpan? Daily order reconciliation for ops teams. Every morning Darpan checks that yesterday's orders, returns and refunds reached Shopify, the order management system and NetSuite, and lists each one that missed a system with the team that fixes it.
+- Who is it for? Operations and finance teams at brands running Shopify (often with Shopify POS in stores), an order management system such as HotWax, and an ERP such as NetSuite. It is also for the NetSuite consultants who look after those brands.
+- What does it catch? Orders that never reached NetSuite, orders that shipped without an invoice, refunds and exchanges NetSuite never saw, store returns credited at the counter but never received back, canceled orders that still shipped or were still charged, and orders fulfilled in one system but still open in another.
+- What are its parts? Audit checks your rules every morning. Run compares two systems, once or on a schedule. Pulse writes during the day when orders run late. Insight answers a saved question on the days you pick, and sends the answer by email or to your own workflow.
+- What do its agents do? Builder turns a rule into a check. Scout gets the checks ready for a sale. Investigator finds out why an order broke. Advisor says what to do about it. Reporter writes the morning message. Analyst answers questions about your orders. A person approves every change they propose.
+- How is it different from an integration or iPaaS? An integration moves the record and reports that the hand-off worked. Darpan checks the result the next morning, in every system, and names who fixes each break. It works with the connector you already have.
 - How is it different from finance reconciliation tools? Those match the books at month-end for accounting. Darpan checks each order's journey every day for the ops team, so a miss is fixed at its source while its cause is fresh.
-- Does it change our data? No. It reads each system and never edits an order, a return or a row.
+- Does it change our data? No. It reads your orders, returns and refunds, and never changes one.
 - How long does setup take? About a day. The first list arrives the next morning.
 
-## Pages
+## Product
 
-- [How it works](https://drpn.ai/#how): from a plain-words business story to daily checks
-- [Integrations](https://drpn.ai/works-with): the storefronts, order systems, ERPs, payments, warehouses, databases and files Darpan reads, what it checks for each pair, and the AI assistants (Claude, ChatGPT, Gemini, Cursor, any MCP client) that use Darpan through its CLI
-- [Shopify and NetSuite](https://drpn.ai/works-with/shopify-netsuite): checks every day that what Shopify completes (exchanges, refunds, store credit) reached NetSuite at the same amount
-- [HotWax and NetSuite](https://drpn.ai/works-with/hotwax-netsuite): checks every day that what HotWax Commerce fulfils, completes and takes back is in NetSuite, billed and closed
-- [Shopify and HotWax](https://drpn.ai/works-with/shopify-hotwax): checks every day that every Shopify order and payment reached HotWax Commerce, and that what HotWax completes shows as fulfilled in Shopify
-- [Databases and files](https://drpn.ai/works-with/databases-and-files): MySQL, PostgreSQL or IBM Db2 through a read-only account, or CSV and JSON files over SFTP, checked against statements you write
-- [Tour](https://drpn.ai/tour): a four-minute video: a team describes how its systems should line up in plain words, Darpan's agent turns that into checks, and the checks find every break with the team that owns it.
-- [Agent](https://drpn.ai/agent): Darpan's agent (writes checks from plain words, explains each break, learns from the team, works in Claude, ChatGPT and Gemini through the CLI) and the brain behind it: one read per system, one picture per order, causes written once, questions asked only when they matter
-- [About](https://drpn.ai/about): why Darpan exists, in founder Aditi Patel's words: three nights at one month-end close, what they taught, and where Darpan runs today
-- [Security](https://drpn.ai/security): what Darpan reads, what it never changes, how credentials and each company's data are kept
+- [Product](https://drpn.ai/product): the four parts of Darpan, and the question each one answers
+- [Audit](https://drpn.ai/product/audit): one morning list of what broke, checked against your own rules by one brain, with what to do and which team should do it
+- [Run](https://drpn.ai/product/run): find which orders are in one system and missing from another, for any dates, without exporting either to a spreadsheet
+- [Pulse](https://drpn.ai/product/pulse): find late orders the same day, with a message when they pass the limit you set and when they catch up
+- [Insight](https://drpn.ai/product/insight): a report nobody has to build again: a question asked once, and its answer sent on the days you pick, by email or to your own workflow
+
+## Agents
+
+- [Agents](https://drpn.ai/agents): six software agents that help with the audit, what each one does, and what a person approves
+- [Builder](https://drpn.ai/agents/builder): turns a rule into a check, shows what will change and waits for a yes
+- [Scout](https://drpn.ai/agents/scout): hears about a sale in the meetings you connect and the emails you forward, finds it in your orders, and asks before a check changes
+- [Investigator](https://drpn.ai/agents/investigator): reads the evidence behind a break with no known cause, and proposes one
+- [Advisor](https://drpn.ai/agents/advisor): writes what to do next under every break, based on how your team fixed the last few like it
+- [Reporter](https://drpn.ai/agents/reporter): writes the morning message: two sentences in your chat, and an email with every cause and what to do about it
+- [Analyst](https://drpn.ai/agents/analyst): answers questions about your orders in plain words, with the rows behind the answer
+
+## NetSuite
+
+- [NetSuite](https://drpn.ai/netsuite): what happened in Shopify yesterday and what NetSuite has for it, every morning
+- [NetSuite orders](https://drpn.ai/netsuite/orders): which orders stopped before their invoice, at which step, and when it’s time to worry
+- [NetSuite returns](https://drpn.ai/netsuite/returns): what each Shopify refund, exchange and store credit should become in NetSuite, to the cent
+- [NetSuite rules](https://drpn.ai/netsuite/rules): which NetSuite checks to start with: twelve example rules to copy, what each one would catch, and what only looks wrong
+- [Connectors](https://drpn.ai/netsuite/connectors): how to find the orders a connector tried and couldn't post, and the ones it never picked up
+- [NetSuite access](https://drpn.ai/netsuite/access): each permission on the NetSuite role Darpan uses, its level and the reason for it
+- [Go-live](https://drpn.ai/netsuite/go-live): four numbers every morning after a NetSuite go-live, and a table to sign at the end
+
+## Integrations
+
+- [Integrations](https://drpn.ai/integrations): keeping the systems you have, what it takes to connect them, and how each one connects
+- [Shopify](https://drpn.ai/integrations/shopify): each Shopify order followed after checkout, through the order system and into NetSuite
+- [HotWax](https://drpn.ai/integrations/hotwax): which orders never reached HotWax Commerce, and which ones it shipped that NetSuite never billed
+- [Databases](https://drpn.ai/integrations/databases): check a system with no connector, through a read-only MySQL, PostgreSQL or IBM Db2 account and one SELECT
+- [Files](https://drpn.ai/integrations/files): the CSV and JSON files a warehouse, carrier or marketplace sends, checked line by line
+- [Slack and Google Chat](https://drpn.ai/integrations/slack): how each team hears about the orders it can fix, in the chat it already has open. Read AI brings in news from your meetings
+- [Claude Code, Codex, Gemini CLI and Cursor](https://drpn.ai/integrations/claude): what Darpan adds when you already ask an assistant about your orders, with five questions to copy into Claude
+
+## More
+
+- [Consultants](https://drpn.ai/consultants): what broke at each client, why, and who should fix it, for NetSuite consultants
+- [How it works](https://drpn.ai/#how): from a business story in plain words to daily checks
+- [Tour](https://drpn.ai/tour): a video of under four minutes, from telling Builder how the business runs to reading the next morning's list
+- [A sample morning](https://drpn.ai/tour/sample): one morning's list at a jewelry brand we made up, with thirteen breaks you can open
+- [Security](https://drpn.ai/security): what Darpan reads in each system, who else sees it, how credentials are kept, and what it never changes
+- [About](https://drpn.ai/about): why Darpan exists, in founder Aditi Patel's words
 - [Notes](https://drpn.ai/notes): where systems drift, and what to do about it
 - [Talk to us](https://drpn.ai/talk): ask for a walkthrough
 
@@ -33,18 +69,20 @@ Darpan is for operations teams running a storefront, an order management system 
 
 Guides on where systems drift and how to check them, by Aditi Patel.
 
+- [The first 30 days after a Shopify and NetSuite go-live: nine checks](https://drpn.ai/notes/shopify-netsuite-go-live-checklist)
+- [When two systems don't line up: eight kinds of difference, and who fixes each](https://drpn.ai/notes/eight-kinds-of-difference-between-two-systems)
 - [Build your first daily check with the AI you already use](https://drpn.ai/notes/build-a-daily-check-with-your-own-ai)
 - [One-way or two-way sync? First decide which system wins](https://drpn.ai/notes/one-way-vs-two-way-sync-explained)
 - [Moving off spreadsheets: a migration checklist that proves nothing got lost](https://drpn.ai/notes/spreadsheet-to-system-migration-checklist)
 - [Inventory cycle counts: keeping the shelf, the storefront, and the books lined up](https://drpn.ai/notes/inventory-reconciliation-cycle-counts)
 - [Your integration ran clean and still dropped records: catching the orders that never made it across](https://drpn.ai/notes/reconcile-your-integration-dropped-records)
-- [Why inventory oversells across Shopify, Amazon, and your 3PL — and how to stop it](https://drpn.ai/notes/3pl-inventory-sync-oversells)
+- [Why inventory oversells across Shopify, Amazon, and your 3PL, and how to stop it](https://drpn.ai/notes/3pl-inventory-sync-oversells)
 - [Matching Shopify orders to your ERP: the fields that drift](https://drpn.ai/notes/reconcile-shopify-orders-against-your-erp)
 - [NetSuite inventory and the GL: where they stop lining up](https://drpn.ai/notes/netsuite-reconciliation-inventory-and-gl)
 - [Matching your OMS against the storefront, the ERP, and the warehouse](https://drpn.ai/notes/reconcile-your-oms-against-the-source-of-truth)
 - [Compare two files in Excel with XLOOKUP, the right way](https://drpn.ai/notes/reconcile-two-files-in-excel-with-xlookup)
 - [How to compare two systems by hand: a repeatable method](https://drpn.ai/notes/how-to-reconcile-two-systems-by-hand)
-- [A copy-paste prompt pack for matching two files (the directions AI actually needs)](https://drpn.ai/notes/reconciliation-prompt-pack)
+- [A copy-paste prompt pack for matching two files (the directions AI needs)](https://drpn.ai/notes/reconciliation-prompt-pack)
 - [Amazon settlements: matching disbursements to your ERP when the reserve hides the rest](https://drpn.ai/notes/amazon-settlement-reconciliation)
 - [Marketplace payouts: the clearing account that makes every platform tie out](https://drpn.ai/notes/marketplace-payout-reconciliation)
 - [Multi-currency mismatches: telling an FX difference from a real one](https://drpn.ai/notes/multi-currency-reconciliation)

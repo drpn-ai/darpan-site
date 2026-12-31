@@ -25,12 +25,14 @@ export function WhyBand() {
           </p>
           <p className="vl-lede" ref={turnRef}>
             Caught early, each break would have been small and fixed for good.
-            That&rsquo;s why Darpan treats every day like a close day. The next
-            close took a few hours, not three nights.
+            That&rsquo;s why Darpan treats every day like a close day. The first
+            close with Darpan took a few hours, not three nights.
           </p>
-          <a className="vl-textlink vl-why-more" href="/about">
-            Read more about why we built it <span aria-hidden>&rarr;</span>
-          </a>
+          <p className="vl-band-link">
+            <a className="vl-textlink" href="/about">
+              Read more about why we built it <span aria-hidden>&rarr;</span>
+            </a>
+          </p>
         </div>
         <div className="vl-split-visual" data-reveal>
           <NightsCollage settled={settled} visualRef={visualRef} />

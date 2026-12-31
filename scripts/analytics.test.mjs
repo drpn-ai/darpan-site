@@ -69,7 +69,7 @@ test('stripTokenFromUrl touches only our own URLs', () => {
   assert.equal(stripTokenFromUrl(`https://drpn.ai/?t=${TOKEN}#faq`, HOSTS), 'https://drpn.ai/#faq')
   assert.equal(stripTokenFromUrl('https://drpn.ai/agent?utm_source=x', HOSTS), 'https://drpn.ai/agent?utm_source=x')
   assert.equal(stripTokenFromUrl('https://youtube.com/watch?v=1&t=30', HOSTS), 'https://youtube.com/watch?v=1&t=30')
-  assert.equal(stripTokenFromUrl('/agent', HOSTS), '/agent')
+  assert.equal(stripTokenFromUrl('/agents', HOSTS), '/agents')
   assert.equal(stripTokenFromUrl('not a url', HOSTS), 'not a url')
   const preview = ownHostsFor('deploy-preview-12--drpn.netlify.app')
   assert.equal(

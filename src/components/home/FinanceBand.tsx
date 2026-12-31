@@ -15,6 +15,11 @@ export function FinanceBand() {
             done. The numbers that reach the board have been explained, line by
             line, weeks before anyone asks.
           </p>
+          <p className="vl-band-link">
+            <a className="vl-textlink" href="/product/insight">
+              Send finance its own summary <span aria-hidden>&rarr;</span>
+            </a>
+          </p>
         </div>
         <div className="vl-split-visual" data-reveal>
           <ReviewCollage />

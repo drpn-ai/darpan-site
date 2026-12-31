@@ -1,6 +1,8 @@
 // Three short facts under a page opening's buttons: a large green word or
 // number, then a one-line gloss. Fills the opening so every split hero is as
 // tall as the Agent page's.
+import { keep } from '@/components/sub/keep'
+
 export function HeroFacts({
   items,
   label,
@@ -12,7 +14,7 @@ export function HeroFacts({
     <ul className="vl-hero-facts" aria-label={label}>
       {items.map((item) => (
         <li key={item.k}>
-          <span className="k">{item.k}</span>
+          <span className="k">{keep(item.k)}</span>
           <span className="p">{item.p}</span>
         </li>
       ))}

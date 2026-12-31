@@ -6,15 +6,15 @@ import { useSettle } from '@/components/home/useSettle'
 const alsoFound = [
   {
     k: 'Refunded, then completed',
-    p: '8 orders were refunded seconds after they were placed, usually because the customer changed their mind. The order system never heard and completed them anyway. That’s about $11,000 of orders.',
+    p: '8 orders were refunded seconds after they were placed, usually because the customer changed their mind. The order system never heard and completed them: about $11,000 of orders.',
   },
   {
     k: 'Taken home, still on backorder',
-    p: '90 store sales left with the customer, across 40 stores. The ERP’s stock records were wrong, so it still lists 166 of their lines on backorder. Those sales were never logged as revenue.',
+    p: 'In 90 store sales, across 40 stores, the customer took the order home. The ERP’s stock records were wrong, so it still lists 166 of their lines on backorder. Those sales were never logged as revenue.',
   },
   {
-    k: 'An exchange waiting on the past',
-    p: 'A customer left a store with an exchanged piece. The ERP never took it out of stock. The exchange was stuck behind an order that hadn’t shipped in six weeks.',
+    k: 'An exchange stuck behind an old order',
+    p: 'A customer left a store with the new piece from an exchange. The ERP never took that piece out of stock, because an older order still hadn’t shipped after six weeks.',
   },
 ] as const
 
@@ -42,16 +42,16 @@ export function FromProduction() {
             <p className="vl-lede">
               At a footwear brand, a customer submitted an online request to
               exchange a pair of sneakers. The storefront&rsquo;s fraud screen
-              flagged the request and cancelled it. That is exactly what a
+              flagged the request and canceled it. That is exactly what a
               fraud screen is for.
             </p>
             <p className="vl-lede">
-              But no one told the WMS about the cancellation. So the warehouse
+              But the cancellation never reached the WMS. So the warehouse
               shipped the replacement anyway, to a customer the brand had just
               decided not to trust.
             </p>
             <p className="vl-lede" ref={turnRef}>
-              The storefront showed a cancelled exchange. The WMS showed a
+              The storefront showed a canceled exchange. The WMS showed a
               finished shipment. Each was telling the truth.
             </p>
             <p className="vl-lede">
@@ -68,8 +68,8 @@ export function FromProduction() {
 
         <p className="vl-gap-foot" data-reveal>
           From a brand that runs Darpan. Nine pairs came to about $1,000 of
-          product. Across our brands, about one order in a hundred breaks
-          between two systems.
+          product. At one brand, one in a hundred
+          orders broke between two systems in a month.
         </p>
 
         <p className="vl-gap-foot vl-also" data-reveal>
@@ -83,6 +83,11 @@ export function FromProduction() {
             </div>
           ))}
         </div>
+        <p className="vl-band-link" data-reveal>
+          <a className="vl-textlink" href="/netsuite/orders">
+            Where an order stops inside NetSuite <span aria-hidden>&rarr;</span>
+          </a>
+        </p>
       </div>
     </section>
   )

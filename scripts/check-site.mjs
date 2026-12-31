@@ -11,6 +11,7 @@ import {
   VOICE_ALLOWED,
   RETIRED,
   CHECK_UNUSED_CSS,
+  LLMS_LEAVES_OUT,
 } from './site-expectations.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -176,6 +177,22 @@ if (CHECK_UNUSED_CSS) {
     if (new RegExp(`(^|[^a-z0-9-])${cls}([^a-z0-9-]|$)`).test(source)) ok()
     else fail('unused-css', cls, 'selector in styles.operational.css used nowhere in src/')
   }
+}
+
+// 9: llms.txt lists every page, and only pages that exist.
+const llms = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8')
+const listed = new Set(
+  [...llms.matchAll(/\]\(https:\/\/drpn\.ai([^)#]*)/g)].map((m) => m[1].replace(/\/$/, '') || '/'),
+)
+for (const file of htmlFiles) {
+  const route = `/${path.relative(DIST, file)}`.replace(/\.html$/, '')
+  if (route.endsWith('/index') || LLMS_LEAVES_OUT.includes(route)) continue
+  if (listed.has(route)) ok()
+  else fail('llms', route, 'page is missing from public/llms.txt')
+}
+for (const route of listed) {
+  if (fs.existsSync(routeFile(route))) ok()
+  else fail('llms', route, 'public/llms.txt links to a page that does not exist')
 }
 
 if (failures.length) {

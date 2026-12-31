@@ -51,7 +51,7 @@ function Msg({
 }
 
 // Tell it: one sentence, the phrases in it that become checks, the checks
-// the agent writes from them, and one rule nobody said. Numbers tie each
+// the agent writes from them, and one rule Darpan added. Numbers tie each
 // phrase to its check.
 export function AgentChat() {
   return (
@@ -59,46 +59,44 @@ export function AgentChat() {
       className="vl-scene vl-tell"
       data-reveal
       role="img"
-      aria-label="You say: every exchange we approve should ship; if one is cancelled, nothing should stay open in the ERP. Darpan's agent writes check 1, every exchange we approve ships, and check 2, a cancelled exchange leaves nothing open in the ERP, plus one you didn't say: a piece is returned or claimed under warranty, never both. Approve all three."
+      aria-label="You say: every exchange we approve should ship; if one is canceled, nothing should stay open in NetSuite. Builder writes check 1, every exchange we approve ships, and check 2, a canceled exchange leaves nothing open in NetSuite, plus one Darpan added: no piece gets both a refund and a replacement. Approve all three."
     >
       <Step i={0} className="vl-tell-said">
         <span className="vl-tell-k">You say</span>
         <span className="vl-tell-quote">
           Every exchange we approve <mark data-n="1">should ship</mark>. If one
-          is cancelled,{' '}
-          <mark data-n="2">nothing should stay open in the ERP</mark>.
+          is canceled,{' '}
+          <mark data-n="2">nothing should stay open in NetSuite</mark>.
         </span>
       </Step>
       <Step i={1} className="vl-tell-k is-agent">
-        Darpan’s agent writes
+        Builder writes
       </Step>
       <Step i={2} className="vl-tell-check">
         <span className="vl-tell-n">1</span>
         <span>
           <span className="vl-tell-text">Every exchange we approve ships.</span>
-          <span className="vl-tell-meta">Storefront ↔ WMS · every day</span>
+          <span className="vl-tell-meta">Shopify and HotWax · every morning</span>
         </span>
       </Step>
       <Step i={3} className="vl-tell-check">
         <span className="vl-tell-n">2</span>
         <span>
-          <span className="vl-tell-text">
-            A cancelled exchange leaves nothing open in the ERP.
-          </span>
-          <span className="vl-tell-meta">Storefront ↔ ERP · every day</span>
+          <span className="vl-tell-text">A canceled exchange leaves nothing open in NetSuite.</span>
+          <span className="vl-tell-meta">Shopify and NetSuite · every morning</span>
         </span>
       </Step>
       <Step i={4} className="vl-tell-check is-new">
         <span className="vl-tell-n">+</span>
         <span>
           <span className="vl-tell-text">
-            A piece is returned or claimed under warranty, never both.
+            No piece gets both a refund and a replacement.
           </span>
-          <span className="vl-tell-meta">One you didn’t say</span>
+          <span className="vl-tell-meta">One Darpan added</span>
         </span>
       </Step>
       <Step i={5} className="vl-tell-approve">
-        <span>Approve all 3</span>
+        <span>3 drafts, each waiting for a yes</span>
       </Step>
     </div>
   )
@@ -107,7 +105,7 @@ export function AgentChat() {
 const ORDERS = [
   '#1043',
   '#1051',
-  '#1066',
+  '#1068',
   '#1072',
   '#1089',
   '#1093',
@@ -122,43 +120,43 @@ export function TeachScene() {
       className="vl-scene vl-teach"
       data-reveal
       role="img"
-      aria-label="A conversation on a break, exchange isn't in the ERP. Darpan asks why. Retail ops says it is waiting on its original order, which hasn't shipped. Darpan asks whether to treat every exchange like that the same way; retail ops says yes. Darpan replies that eight more this morning are the same, explained and assigned to retail ops."
+      aria-label="A conversation on a break: an exchange isn't in NetSuite. Darpan asks why. Ops says NetSuite still has the original order as not shipped, so it won't accept the exchange. Darpan asks whether every exchange like that has the same cause, and ops says yes. Darpan replies that eight more this morning are the same, explained, and ops has them."
     >
       <div className="vl-finding">
         <div className="vl-finding-top">
           <span className="vl-finding-status">Open</span>
-          <span className="vl-finding-meta">Order 1066 · exchange</span>
-          <span className="vl-finding-since">day 1</span>
+          <span className="vl-finding-meta">Order 1066</span>
+          <span className="vl-finding-since">new today</span>
         </div>
-        <div className="vl-finding-title">Exchange isn’t in the ERP</div>
+        <div className="vl-finding-title">Exchange isn’t in NetSuite</div>
         <div className="vl-finding-sides">
           <span>
-            <span className="vl-finding-k">Storefront · Exchange</span>
-            Completed
+            <span className="vl-finding-k">Shopify</span>
+            Exchange completed
           </span>
           <span>
-            <span className="vl-finding-k">ERP · Sales order</span>
+            <span className="vl-finding-k">NetSuite</span>
             <span className="is-missing">Not found</span>
           </span>
         </div>
       </div>
-      <Msg i={0} who="Darpan" time="8:02 AM">
-        This exchange never reached the ERP. Do you know why?
+      <Msg i={0} who="Darpan" time="8:02 am">
+        This one didn’t make it to NetSuite. Do you know why?
       </Msg>
-      <Msg i={1} you who="Retail ops" time="8:14 AM">
-        It’s waiting on its original order. That one hasn’t shipped yet, so the
-        exchange is held.
+      <Msg i={1} you who="Ops" time="8:14 am">
+        NetSuite still has the original order as not shipped, so it won’t accept
+        the exchange.
       </Msg>
-      <Msg i={2} who="Darpan" time="8:14 AM">
-        That makes sense. Should I treat every exchange waiting on its original
-        order the same way?
+      <Msg i={2} who="Darpan" time="8:14 am">
+        That makes sense. Is it the same for every exchange waiting on its
+        original order?
       </Msg>
-      <Msg i={3} you who="Retail ops" time="8:15 AM">
-        Yes, please.
+      <Msg i={3} you who="Ops" time="8:15 am">
+        Yes, every one.
       </Msg>
-      <Msg i={4} who="Darpan" time="8:15 AM">
-        Done. Eight more this morning are the same. Each one is explained and
-        assigned to retail ops.
+      <Msg i={4} who="Darpan" time="8:15 am">
+        Got it. Eight more this morning are the same. Each one is explained now,
+        and ops has them.
         <span className="vl-teach-chips">
           {ORDERS.map((o, n) => (
             <span key={o} style={{ '--j': n } as CSSProperties}>

@@ -1,4 +1,4 @@
-// Beside "From production": the storefront's cancelled exchange and the WMS's
+// Beside "From production": the storefront's canceled exchange and the WMS's
 // packing slip for the same replacement, both telling the truth; then the
 // morning Darpan read both, with the break on its first list.
 import type { Ref } from 'react'
@@ -15,7 +15,7 @@ export function ExchangeCollage({
     <Collage
       visualRef={visualRef}
       settled={settled}
-      label="Before: the storefront shows the exchange cancelled by the fraud screen, while the WMS packing slip for the replacement is stamped shipped. After: Darpan's first morning list joins the two, with the exchange and eight more like it."
+      label="Before: the storefront shows the exchange canceled by the fraud screen, while the WMS packing slip for the replacement is stamped shipped. After: Darpan's first morning list joins the two, with the exchange and eight more like it."
       before={
         <>
           <div
@@ -33,7 +33,7 @@ export function ExchangeCollage({
             <div className="vl-col-panel-body">
               <div className="vl-col-panel-row">
                 <span className="vl-col-title">Exchange request</span>
-                <span className="vl-col-pill">Cancelled</span>
+                <span className="vl-col-pill">Canceled</span>
               </div>
               <div className="vl-col-panel-row is-start">
                 <span className="vl-col-thumb" />
@@ -68,7 +68,7 @@ export function ExchangeCollage({
               <span className="vl-col-meta">Storefront · Exchanges</span>
               <div className="vl-col-panel-row">
                 <span className="vl-col-text">Exchange request</span>
-                <span className="vl-col-pill">Cancelled</span>
+                <span className="vl-col-pill">Canceled</span>
               </div>
             </div>
           </div>
@@ -92,19 +92,19 @@ export function ExchangeCollage({
           </svg>
           <ListCard
             style={at(80, 256, 400)}
-            title="First morning · 06:00"
+            title="First morning, 6:00 am"
             summary="9 open"
             rows={[
               {
-                text: 'Exchange cancelled, replacement shipped',
-                meta: 'storefront: cancelled · WMS: shipped',
-                badge: 'day 1',
+                text: 'Exchange canceled, replacement shipped',
+                meta: 'storefront: canceled · WMS: shipped',
+                badge: 'new today',
                 open: true,
               },
               {
                 text: 'Eight more, same break',
-                meta: 'each with the team that owns it',
-                badge: 'day 1',
+                meta: 'each with the team that fixes it',
+                badge: 'new today',
                 open: true,
               },
             ]}

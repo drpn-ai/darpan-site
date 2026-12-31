@@ -22,6 +22,13 @@ export const pillarColor: Record<string, string> = {
 
 export const writingEntries: readonly WritingEntry[] = [
   {
+    slug: 'shopify-netsuite-go-live-checklist',
+    date: 'DEC 31, 2026',
+    category: 'Guides',
+    title: 'The first 30 days after a Shopify and NetSuite go-live: nine checks.',
+    meta: '9 min read',
+  },
+  {
     slug: 'eight-kinds-of-difference-between-two-systems',
     date: 'DEC 29, 2026',
     category: 'Concepts',
@@ -67,7 +74,7 @@ export const writingEntries: readonly WritingEntry[] = [
     slug: '3pl-inventory-sync-oversells',
     date: 'JUN 1, 2026',
     category: 'Guides',
-    title: 'Why inventory oversells across Shopify, Amazon, and your 3PL — and how to stop it.',
+    title: 'Why inventory oversells across Shopify, Amazon, and your 3PL, and how to stop it.',
     meta: '9 min read',
   },
   {
@@ -109,7 +116,7 @@ export const writingEntries: readonly WritingEntry[] = [
     slug: 'reconciliation-prompt-pack',
     date: 'APR 29, 2026',
     category: 'AI',
-    title: 'A copy-paste prompt pack for matching two files (the directions AI actually needs).',
+    title: 'A copy-paste prompt pack for matching two files (the directions AI needs).',
     meta: '7 min read',
   },
   {

@@ -6,13 +6,14 @@ import { StoryVisual } from '@/components/about/StoryVisual'
 import { useActiveBeat } from '@/components/about/useActiveBeat'
 import { useReveal } from '@/components/useReveal'
 import { JsonLd } from '@/components/JsonLd'
-import { ORG_ID, SITE_URL, breadcrumbNode, pageHead, webPageNode } from '@/data/site'
+import { NextPages } from '@/components/sub/Sections'
+import { ORG_ID, pageGraph, pageHead, SITE_URL } from '@/data/site'
 
 // Why Darpan exists: the founder story in full (the home page carries a short
 // version), what it taught us, and where Darpan is today.
-const TITLE = 'About — Darpan'
+const TITLE = 'About: why Aditi Patel built Darpan — Darpan'
 const DESCRIPTION =
-  'Darpan means mirror: every day it holds your systems up side by side, so your team sees each break the day it starts. Aditi Patel built it after closing the month by hand.'
+  'Darpan means mirror. Every morning it shows your team what broke the day before. Aditi Patel built it after closing the month by hand.'
 
 export const Route = createFileRoute('/about')({
   component: AboutPage,
@@ -41,8 +42,8 @@ function AboutPage() {
               Darpan means mirror.
             </h1>
             <p className="vl-lede">
-              Every day it holds your systems up side by side, so your team
-              sees each break the day it starts, not at month-end. I built it
+              Every morning it compares your systems with each other, so your team
+              sees what broke the day before, long before month-end. I built it
               after closing the month by hand, so no team has to do that again.
             </p>
             <a
@@ -125,7 +126,7 @@ function AboutPage() {
                 <span className="vl-timeline-k">So I built Darpan</span>
                 <p className="vl-timeline-big">Check every day.</p>
                 <p className="vl-timeline-small">
-                  Caught the morning after, a break is small, its cause is
+                  Caught the next morning, a break is small, its cause is
                   fresh, and there is time to fix it for real.
                 </p>
               </li>
@@ -181,7 +182,7 @@ function AboutPage() {
               <p>
                 And I hope that, every month, you{' '}
                 <span className="mk">need Darpan a little less</span>. When the
-                causes are fixed, the morning list grows shorter. That is the
+                causes are fixed, the morning list gets shorter. That is the
                 goal.
               </p>
             </div>
@@ -209,6 +210,13 @@ function AboutPage() {
         </div>
       </section>
 
+      <NextPages
+        pages={[
+          ['/tour/sample', 'One morning’s list, with thirteen breaks to open.'],
+          ['/product', 'The four things Darpan can tell you, and when.'],
+          ['/agents', 'What Darpan’s agents do, and what waits for your yes.'],
+        ]}
+      />
       <PageClose
         id="about-cta"
         title="See what Darpan finds."
@@ -220,8 +228,7 @@ function AboutPage() {
       ></PageClose>
       <JsonLd
         graph={[
-          webPageNode('/about', TITLE, DESCRIPTION, 'AboutPage'),
-          breadcrumbNode([['About', '/about']]),
+          ...pageGraph('/about', TITLE, DESCRIPTION, 'AboutPage'),
           {
             '@type': 'Person',
             '@id': `${SITE_URL}/about#aditi`,

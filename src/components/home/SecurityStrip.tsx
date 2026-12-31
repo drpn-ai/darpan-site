@@ -44,7 +44,7 @@ export function SecurityStrip() {
             </div>
           ))}
         </div>
-        <p className="vl-gap-foot">
+        <p className="vl-band-link">
           <a className="vl-textlink" href="/security">
             How Darpan handles your data <span aria-hidden>&rarr;</span>
           </a>
