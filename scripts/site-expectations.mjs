@@ -52,7 +52,11 @@ export const PAGES = [
     title: 'Privacy',
     mustContain: ['People who use the Darpan app', 'In the Darpan app', 'Amazon Web Services'],
   },
-  { path: '/terms', title: 'Terms', mustContain: ['Terms'] },
+  {
+    path: '/terms',
+    title: 'Terms of agreement',
+    mustContain: ['Who this is between', 'Your records stay yours.', 'Limits on responsibility', 'Which law applies'],
+  },
   {
     path: '/security',
     title: 'Security: what Darpan reads',
