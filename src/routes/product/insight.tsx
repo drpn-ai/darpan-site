@@ -28,7 +28,7 @@ const WORKFLOW = [
   },
   {
     k: 'Your workflow does the rest',
-    p: 'Your workflow reads the file and makes the change. What happens there is up to you, and Darpan never changes a record itself.',
+    p: 'Your workflow reads the answer and makes the change. What happens there is up to you, and Darpan never changes a record itself.',
   },
 ] as const
 

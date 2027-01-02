@@ -3396,35 +3396,56 @@
   color: var(--ink-2);
 }
 
-/* The phone menu sits outside .vl, so its colours are written out. */
-.vl-phone-menu a:focus-visible,
-.vl-phone-menu button:focus-visible {
-  outline-color: #2f6b4f;
+/* While the phone menu is open, the header is solid, so the page doesn't show
+   through it, and its Talk to us button gives way to the one in the menu. */
+body:has(> .mobile-menu) .vl-header {
+  background: var(--paper);
 }
-.vl-phone-menu > div {
-  border-bottom: 1px solid rgba(28, 27, 24, 0.12);
+body:has(> .mobile-menu) .vl-header .vl-cta.is-nav {
+  visibility: hidden;
+}
+.vl .mobile-menu-trigger {
+  margin-right: -11px;
+  color: var(--ink);
+}
+
+/* The phone menu sits outside .vl, so its type and colors are written out. */
+.mobile-menu-nav {
+  display: grid;
+  gap: 22px;
+  padding: 20px clamp(24px, 6vw, 64px) 40px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  color: #1c1b18;
+}
+.mobile-menu-nav a:focus-visible,
+.mobile-menu-nav button:focus-visible {
+  outline-color: #2f6b4f;
 }
 .vl-phone-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.vl-phone-menu .mobile-menu-link {
+.mobile-menu-nav .mobile-menu-link {
   flex: 1;
-  display: block;
-  padding: 13px 0;
-  border: 0;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 21px;
-  font-weight: 400;
+  padding: 10px 0;
+  font-size: 20px;
+  line-height: 1.4;
   color: #1c1b18;
+}
+.vl-phone-menu + .vl-phone-menu .mobile-menu-link {
+  padding: 8px 0;
+  font-size: 17px;
+  color: #57544c;
 }
 .vl-phone-top button {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
-  margin-right: -14px;
+  margin-right: -17px;
   border: 0;
   background: none;
   color: #57544c;
@@ -3437,11 +3458,8 @@
   transform: rotate(180deg);
 }
 .vl-phone-menu ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 20px;
   margin: 0;
-  padding: 0 0 14px;
+  padding: 2px 0 14px;
   list-style: none;
 }
 .vl-phone-menu ul[hidden] {
@@ -3449,10 +3467,29 @@
 }
 .vl-phone-menu li a {
   display: block;
-  padding: 9px 0;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 17px;
+  padding: 7px 0;
+}
+.vl-phone-menu .k {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #1c1b18;
+}
+.vl-phone-menu .p {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
   color: #57544c;
+}
+.mobile-menu-nav .mobile-menu-cta {
+  padding: 13px 19px;
+  border: 1px solid rgba(28, 27, 24, 0.16);
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.06);
+  font-size: 16px;
+  text-align: center;
+  color: #1c1b18;
 }
 
 /* ---- footer columns ---- */

@@ -130,7 +130,7 @@ export const CONNECTORS: readonly Connector[] = [
   },
   {
     name: 'Slack and Google Chat',
-    reads: 'The names of your Slack channels, and never a message.',
+    reads: 'The names of your Slack channels. It reads messages only in a channel you ask it to read.',
     page: '/integrations/slack',
   },
   {

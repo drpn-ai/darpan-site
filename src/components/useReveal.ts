@@ -10,6 +10,14 @@ export function useReveal(): void {
     const root = document.querySelector('.vl')
     if (!root) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // What the reader can already see stays as it is. Hiding it now, only to fade
+    // it back in, would make the page blink as it loads.
+    const blocks = [...root.querySelectorAll('[data-reveal]')]
+    const fold = window.innerHeight * 0.85
+    for (const el of blocks) {
+      const { top, bottom } = el.getBoundingClientRect()
+      if (top < fold && bottom > 0) el.classList.add('is-in')
+    }
     root.classList.add('vl-animate')
     const observer = new IntersectionObserver(
       (entries) => {
@@ -24,7 +32,7 @@ export function useReveal(): void {
       // peeks in at page load still fades in once the reader scrolls.
       { threshold: 0.16, rootMargin: '0px 0px -15% 0px' },
     )
-    root.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
+    blocks.filter((el) => !el.classList.contains('is-in')).forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 }

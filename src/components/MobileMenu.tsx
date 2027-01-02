@@ -8,7 +8,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 // A section's name opens its page; the button beside it unfolds the pages under
-// it, two by two as in the header's menus. The section you are in starts unfolded.
+// it, each with its line from the header's menus. The section you are in starts unfolded.
 function Section({ page, here, close }: { page: SitePage; here: boolean; close: () => void }) {
   const [open, setOpen] = useState(here)
   const id = `phone-menu-${page.label.toLowerCase()}`
@@ -37,7 +37,8 @@ function Section({ page, here, close }: { page: SitePage; here: boolean; close: 
           {pagesOf(page).map((child) => (
             <li key={child.href}>
               <a href={child.href} onClick={close}>
-                {child.label}
+                <span className="k">{child.label}</span>
+                <span className="p">{child.p}</span>
               </a>
             </li>
           ))}
@@ -132,11 +133,13 @@ export function MobileMenu({ current }: { current?: SitePage }) {
               aria-label="Site navigation"
             >
               <nav className="mobile-menu-nav" aria-label="Sections">
-                <div className="vl-phone-menu">
-                  {[...SECTIONS, ...MORE].map((page) => (
-                    <Section key={page.href} page={page} here={page === current} close={() => setOpen(false)} />
-                  ))}
-                </div>
+                {[SECTIONS, MORE].map((pages) => (
+                  <div className="vl-phone-menu" key={pages[0].href}>
+                    {pages.map((page) => (
+                      <Section key={page.href} page={page} here={page === current} close={() => setOpen(false)} />
+                    ))}
+                  </div>
+                ))}
                 <a
                   href={WALKTHROUGH_HREF}
                   className="mobile-menu-cta"

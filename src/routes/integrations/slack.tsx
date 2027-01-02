@@ -158,7 +158,7 @@ function ChatPage() {
             },
             {
               k: 'Then try it',
-              p: 'Press Send test and look in the channel. Darpan sees your channels’ names, and never reads a message.',
+              p: 'Press Send test and look in the channel. Darpan sees your channels’ names, and reads messages only in a channel you ask it to read.',
             },
           ].map((s) => (
             <div className="vl-cap" key={s.k} data-reveal>
